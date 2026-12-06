@@ -7,7 +7,7 @@ yarn-error.log*
 
 # Build outputs (these get generated during Docker build)
 .output/
-#.nuxt/
+.nuxt/
 .nitro/
 dist/
 build/

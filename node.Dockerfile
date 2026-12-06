@@ -13,7 +13,8 @@ WORKDIR /app
 # Copy package.json and lock files
 COPY package*.json ./
 
-# Install dependencies
+# better-sqlite3 bundles native binaries. The allowScripts entry skips npm's
+# implicit node-gyp rebuild for that package (npm/cli#9837).
 RUN --mount=type=cache,target=/root/.npm npm ci
 
 # Copy all project files

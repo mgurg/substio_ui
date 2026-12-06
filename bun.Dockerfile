@@ -1,11 +1,11 @@
 # Stage 1: Build the application using Bun
-FROM oven/bun:1.4.3-slim AS build-stage
+FROM oven/bun:1.4.5-slim AS build-stage
 
 # Set working directory
 WORKDIR /app
 
-# Copy package.json and lock files
-COPY package*.json bun.lock ./
+# Copy the Bun dependency manifest and lockfile
+COPY package.json bun.lock ./
 
 # Install dependencies without running native Node.js package scripts.
 # Nuxt Content uses Bun's built-in bun:sqlite adapter at runtime.
@@ -33,7 +33,7 @@ ENV NUXT_UMAMI_HOST=${NUXT_UMAMI_HOST}
 RUN bun run build
 
 # Stage 2: Serve the application using Bun
-FROM oven/bun:1.4.3-slim AS production-stage
+FROM oven/bun:1.4.5-slim AS production-stage
 
 # Install curl for health checks in a single layer
 RUN apt-get update && \

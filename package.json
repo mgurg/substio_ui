@@ -13,31 +13,34 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@nuxt/content": "^3.16.2",
+    "@nuxt/content": "^3.17.0",
     "@nuxt/eslint": "1.17.0",
-    "@nuxt/test-utils": "4.3.3",
-    "@nuxt/ui": "^4.11.3",
-    "@nuxtjs/i18n": "^10.6.0",
-    "@nuxtjs/sitemap": "^8.6.2",
-    "@sentry/nuxt": "^11.6.0",
-    "axios": "^1.20.0",
-    "better-sqlite3": "^13.0.3",
-    "eslint": "^10.12.0",
-    "mapbox-gl": "^3.33.0",
-    "nuxt": "^4.6.1",
+    "@nuxt/test-utils": "4.4.0",
+    "@nuxt/ui": "^4.13.1",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@nuxtjs/sitemap": "^9.3.0",
+    "@sentry/nuxt": "^11.23.0",
+    "axios": "^1.22.0",
+    "better-sqlite3": "^13.2.0",
+    "eslint": "^10.16.0",
+    "mapbox-gl": "^3.36.1",
+    "nuxt": "^4.7.1",
     "nuxt-mapbox": "1.6.4",
     "nuxt-umami": "^3.2.1",
-    "rolldown": "~1.2.13",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.44",
-    "vue-router": "^5.4.0",
+    "rolldown": "~1.4.0",
+    "typescript": "~6.0.3",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1",
     "yup": "^1.7.1"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",
-    "vitest": "^5.0.4"
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "better-sqlite3": false
   },
   "overrides": {
-    "@vercel/nft": "^1.11.0"
+    "@vercel/nft": "^1.11.20"
   }
 }
