@@ -1,9 +1,11 @@
-export default defineEventHandler((event) => {
+import { createError, defineHandler, getCookie } from 'nuxt/server'
+
+export default defineHandler((event) => {
     if (import.meta.dev) {
         return
     }
 
-    const path = event.path
+    const path = new URL(event.req.url).pathname
 
     if (path === '/raw' || path.startsWith('/raw/'))  {
         const key = getCookie(event, 'rawKey')
@@ -11,8 +13,8 @@ export default defineEventHandler((event) => {
 
         if (key !== expected) {
             throw createError({
-                statusCode: 404,
-                statusMessage: 'Not Found'
+                status: 404,
+                statusText: 'Not Found'
             })
         }
     }

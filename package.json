@@ -9,7 +9,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "hey-client-axios": "openapi-ts -i http://localhost:5000/openapi.json -o ./app/client -c @hey-api/client-axios",
-    "start": "node --import ./.output/server/sentry.server.config.mjs .output/server/index.mjs",
+    "start": "node .output/server/index.mjs",
     "test": "vitest"
   },
   "dependencies": {
@@ -24,6 +24,7 @@
     "better-sqlite3": "^13.2.0",
     "eslint": "^10.16.0",
     "mapbox-gl": "^3.36.1",
+    "nitro": "^3.0.261103-rc",
     "nuxt": "^4.7.1",
     "nuxt-mapbox": "1.6.4",
     "nuxt-umami": "^3.2.1",
@@ -41,6 +42,9 @@
     "better-sqlite3": false
   },
   "overrides": {
-    "@vercel/nft": "^1.11.20"
+    "@vercel/nft": "^1.11.20",
+    "@sentry/nuxt": {
+      "nitro": "$nitro"
+    }
   }
 }

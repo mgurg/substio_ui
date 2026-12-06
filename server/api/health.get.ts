@@ -1,3 +1,5 @@
+import { defineHandler } from 'nuxt/server'
+
 interface HealthCheckResponse {
     status: 'ok'
     timestamp: string
@@ -10,7 +12,7 @@ interface HealthCheckResponse {
     }
 }
 
-export default defineEventHandler(async (): Promise<HealthCheckResponse> => {
+export default defineHandler((): HealthCheckResponse => {
     const memUsage = process.memoryUsage()
     const totalMemory = memUsage.heapTotal
     const usedMemory = memUsage.heapUsed
