@@ -101,11 +101,12 @@ export default defineNuxtConfig({
         client: 'hidden',
     },
 
+    site: {
+        url: process.env.NUXT_PUBLIC_DOMAIN || 'https://example.com',
+    },
     sitemap: {
-        siteUrl:  process.env.NUXT_PUBLIC_DOMAIN || 'https://example.com',
-        gzip: true,
+        experimentalCompression: true,
         exclude: ['/dev/**', '/raw/**'],
-        routes: [],
     },
     nitro: {
         publicAssets: [
