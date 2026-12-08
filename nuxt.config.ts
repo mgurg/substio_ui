@@ -8,6 +8,7 @@ const mapboxDistDir = fileURLToPath(new URL('./node_modules/mapbox-gl/dist', imp
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
+    nitroLegacy: false,
     devtools: {enabled: true},
     modules: ['@nuxt/content', '@nuxt/eslint', '@nuxt/test-utils', '@nuxt/ui', '@nuxtjs/i18n', 'nuxt-umami', '@sentry/nuxt/module', '@nuxtjs/sitemap', 'nuxt-mapbox'],
     css: ['~/assets/css/main.css'],
@@ -89,12 +90,10 @@ export default defineNuxtConfig({
     },
 
     sentry: {
-        sourceMapsUploadOptions: {
-            org: 'subaro',
-            project: 'javascript-nuxt',
-            authToken: process.env.SENTRY_AUTH_TOKEN,
-            telemetry: false
-        },
+        org: 'subaro',
+        project: 'javascript-nuxt',
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        telemetry: false,
     },
 
     sourcemap: {

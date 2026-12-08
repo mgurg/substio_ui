@@ -13,6 +13,8 @@ The Nuxt 4 frontend for a Polish platform for finding and posting legal substitu
 
 Install [Bun](https://bun.sh/) and start the backend API. The frontend expects it at `http://localhost:5000` by default.
 
+When running the Nuxt CLI with Node.js, use Node 22.22.3 or later on Node 22, Node 24.15 or later on Node 24, or Node 26 and later.
+
 ```bash
 cp .env.example .env
 bun install --frozen-lockfile
@@ -61,4 +63,4 @@ bun update --latest
 docker run --rm -v "$PWD:/app" -w /app node:24-slim npm install --package-lock-only
 ```
 
-The repository's `bunfig.toml` allows package versions published at least three days ago. Review major upgrades and run the tests and production build after updating.
+The repository's `bunfig.toml` allows package versions published at least two days ago. Review major upgrades and run the tests and production build after updating.
