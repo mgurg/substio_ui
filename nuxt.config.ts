@@ -43,7 +43,8 @@ export default defineNuxtConfig({
     umami: {
         id: 'my-w3b517e-id',
         host: 'https://cloud.umami.is',
-        autoTrack: true,
+        // Page views are sent by app/plugins/umami-views.client.ts, which masks the key of /asystent/<key>.
+        autoTrack: false,
         // proxy: 'cloak',
         // useDirective: true,
         ignoreLocalhost: true,
@@ -62,6 +63,8 @@ export default defineNuxtConfig({
     runtimeConfig: {
         // Private keys are only available on the server
         // apiSecret: '123'
+        // LB (legal database) API, called only from the server (agent activity page): NUXT_LB_API_URL
+        lbApiUrl: 'https://ai.subaro.pl',
 
         // Public keys that are exposed to the client
         public: {
@@ -105,7 +108,7 @@ export default defineNuxtConfig({
     },
     sitemap: {
         experimentalCompression: true,
-        exclude: ['/dev/**', '/raw/**'],
+        exclude: ['/dev/**', '/raw/**', '/asystent/**'],
     },
     nitro: {
         publicAssets: [

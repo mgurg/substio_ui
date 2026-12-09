@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nuxt";
+import { maskActivityKey } from "./app/utils/agentActivity";
 
 if (process.env.NODE_ENV === "production") {
     Sentry.init({
@@ -29,7 +30,26 @@ if (process.env.NODE_ENV === "production") {
         // Enable logs to be sent to Sentry
         enableLogs: true,
 
+        // The user key in /asystent/<key> is a credential: mask it in every URL sent.
+        beforeSend: (event) => maskEvent(event),
+        beforeSendTransaction: (event) => maskEvent(event),
+        beforeBreadcrumb: (breadcrumb) => maskBreadcrumb(breadcrumb),
+
         // Setting this option to true will print useful information to the console while you're setting up Sentry.
         debug: false,
     });
+}
+
+function maskEvent<T extends { request?: { url?: string }; transaction?: string }>(event: T): T {
+    if (event.request?.url) event.request.url = maskActivityKey(event.request.url);
+    if (event.transaction) event.transaction = maskActivityKey(event.transaction);
+    return event;
+}
+
+function maskBreadcrumb(breadcrumb: Sentry.Breadcrumb): Sentry.Breadcrumb {
+    for (const field of ["from", "to", "url"]) {
+        const value = breadcrumb.data?.[field];
+        if (typeof value === "string") breadcrumb.data![field] = maskActivityKey(value);
+    }
+    return breadcrumb;
 }
