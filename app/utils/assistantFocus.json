@@ -1,0 +1,90 @@
+{
+  "claude/04_add_menu_custom_connector.svg": {
+    "x": 625,
+    "y": 30,
+    "w": 512,
+    "h": 256,
+    "width": 1137.0,
+    "height": 769.0
+  },
+  "claude/05_add_connector_server_url.svg": {
+    "x": 221,
+    "y": 441,
+    "w": 583,
+    "h": 292,
+    "width": 1137.0,
+    "height": 769.0
+  },
+  "claude/06_add_connector_name.svg": {
+    "x": 221,
+    "y": 413,
+    "w": 583,
+    "h": 292,
+    "width": 1137.0,
+    "height": 769.0
+  },
+  "claude/07_connector_added_details.svg": {
+    "x": 363,
+    "y": 121,
+    "w": 512,
+    "h": 256,
+    "width": 1137.0,
+    "height": 769.0
+  },
+  "claude/08_settings_your_claude_instructions.svg": {
+    "x": 237,
+    "y": 68,
+    "w": 818,
+    "h": 409,
+    "width": 1082.0,
+    "height": 886.0
+  },
+  "claude/09_chat_tool_approval.svg": {
+    "x": 346,
+    "y": 412,
+    "w": 597,
+    "h": 298,
+    "width": 1326.0,
+    "height": 781.0
+  },
+  "chatgpt/02_add_menu_custom_mcp_server.svg": {
+    "x": 685,
+    "y": 15,
+    "w": 597,
+    "h": 298,
+    "width": 1326.0,
+    "height": 781.0
+  },
+  "chatgpt/03_add_custom_mcp_server_form.svg": {
+    "x": 172,
+    "y": 269,
+    "w": 731,
+    "h": 562,
+    "width": 1326.0,
+    "height": 968.0
+  },
+  "chatgpt/04_connect_confirmation.svg": {
+    "x": 239,
+    "y": 577,
+    "w": 597,
+    "h": 298,
+    "width": 1326.0,
+    "height": 968.0
+  },
+  "chatgpt/05_settings_personalization.svg": {
+    "x": 856,
+    "y": 113,
+    "w": 701,
+    "h": 350,
+    "width": 1557.0,
+    "height": 1073.0
+  },
+  "chatgpt/06_custom_instructions_edit.svg": {
+    "x": 686,
+    "y": 82,
+    "w": 824,
+    "h": 412,
+    "width": 1557.0,
+    "height": 1073.0
+  }
+}

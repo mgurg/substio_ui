@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/nuxt";
 import { isClientError } from "./app/utils/sentryFilter";
+import { maskActivityKey } from "./app/utils/agentActivity";
 
 // Report only where SENTRY_ENVIRONMENT is set (Coolify). A local production build
 // (node .output/server/index.mjs) also runs with NODE_ENV=production and must stay silent.
@@ -12,7 +13,13 @@ if (environment) {
         environment,
 
         // 404s and other 4xx are expected (unknown pages, protected /raw), not failures.
-        beforeSend: (event, hint) => (isClientError(hint.originalException) ? null : event),
+        beforeSend: (event, hint) => (isClientError(hint.originalException) ? null : maskEvent(event)),
+        // The user key in /asystent/<key> and /api/agent-activity/<key> is a credential: mask it.
+        beforeSendTransaction: (event) => maskEvent(event),
+        beforeBreadcrumb: (breadcrumb) => {
+            if (typeof breadcrumb.data?.url === "string") breadcrumb.data.url = maskActivityKey(breadcrumb.data.url);
+            return breadcrumb;
+        },
 
         // We recommend adjusting this value in production, or using tracesSampler
         // for finer control
@@ -37,4 +44,10 @@ if (environment) {
             return integrations;
         },
     });
+}
+
+function maskEvent<T extends { request?: { url?: string }; transaction?: string }>(event: T): T {
+    if (event.request?.url) event.request.url = maskActivityKey(event.request.url);
+    if (event.transaction) event.transaction = maskActivityKey(event.transaction);
+    return event;
 }

@@ -18,7 +18,7 @@ tak duży sukces.
 
 Po pierwsze: mnogość grup. Jest ich kilka, dość licznych, i w gruncie rzeczy nie wiadomo, gdzie opublikować ogłoszenie.
 Niektórzy próbują powielać je w wielu miejscach, żeby zwiększyć dotarcie do potencjalnie zainteresowanych- bo termin coraz
-bliżej, a nie ma możliwości dotarcia do sądu, prokuratury czy gdziekolwiek indacie v danym czasie.
+bliżej, a nie ma możliwości dotarcia do sądu, prokuratury czy gdziekolwiek indziej w danym czasie.
 
 ![Grupy na FB z ogłoszeniami o zastępstwa prawne](/fb_groups_listing.png)
 *Grupy na FB z ogłoszeniami o zastępstwa prawne*

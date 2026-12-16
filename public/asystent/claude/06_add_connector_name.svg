@@ -1,0 +1,122 @@
+<svg word-spacing="0.8" xmlns="http://www.w3.org/2000/svg" width="1137" height="769" viewBox="0 0 1137 769">
+<style>.hl{animation:hl-march 1s linear infinite,hl-pulse 1.6s ease-in-out infinite}@keyframes hl-march{to{stroke-dashoffset:-20}}@keyframes hl-pulse{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){.hl{animation:none}}</style>
+<rect x="0" y="0" width="1137" height="769" rx="0" fill="#191919"/>
+<text x="105" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#ececec" font-weight="400" text-anchor="start">Plugins</text>
+<circle cx="1045" cy="36" r="1.6" fill="#9b9b9b"/><circle cx="1051" cy="36" r="1.6" fill="#9b9b9b"/><circle cx="1057" cy="36" r="1.6" fill="#9b9b9b"/>
+<rect x="105" y="76" width="643" height="28" rx="7" fill="#252525"/>
+<circle cx="125" cy="89" r="5.5" fill="none" stroke="#9b9b9b" stroke-width="1.6"/><line x1="129" y1="93" x2="133" y2="97" stroke="#9b9b9b" stroke-width="1.6"/>
+<text x="141" y="95" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Search</text>
+<rect x="756" y="76" width="202" height="28" rx="7" fill="#252525"/>
+<rect x="756" y="76" width="43" height="28" rx="7" fill="#515151"/>
+<text x="777" y="95" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle">All</text>
+<text x="849" y="95" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle">Connectors</text>
+<text x="928" y="95" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle">Skills</text>
+<line x1="974" y1="85" x2="988" y2="85" stroke="#9b9b9b" stroke-width="1.4"/><line x1="976.5" y1="90" x2="985.5" y2="90" stroke="#9b9b9b" stroke-width="1.4"/><line x1="979" y1="95" x2="983" y2="95" stroke="#9b9b9b" stroke-width="1.4"/>
+<rect x="1003" y="76" width="62" height="28" rx="7" fill="#f0f0f0"/>
+<text x="1026" y="95" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#111" font-weight="500" text-anchor="middle">Add</text>
+<polyline points="1046,88.0 1050,92.0 1054,88.0" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="105" y="159" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="15" fill="#ececec" font-weight="500" text-anchor="start">Your plugins</text>
+<text x="1042" y="159" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="end">Show all</text>
+<line x1="1050" y1="154" x2="1062" y2="154" stroke="#ececec" stroke-width="1.5"/><polyline points="1058,150 1062,154 1058,158" fill="none" stroke="#ececec" stroke-width="1.5"/>
+<text x="105" y="194" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Included: google-workspace, import-memory, morning and 1 more</text>
+<text x="105" y="257" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="15" fill="#ececec" font-weight="500" text-anchor="start">Most used</text>
+<text x="1042" y="257" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="end">Show all</text>
+<line x1="1050" y1="251" x2="1062" y2="251" stroke="#ececec" stroke-width="1.5"/><polyline points="1058,247 1062,251 1058,255" fill="none" stroke="#ececec" stroke-width="1.5"/>
+<rect x="105" y="282" width="28" height="28" rx="7" fill="#f25022"/><text x="119.0" y="301.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">M</text>
+<text x="147" y="293" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Microsoft 365</text>
+<circle cx="257.05920000000003" cy="288" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="254.05920000000003,288 256.05920000000003,290.1 260.05920000000003,285.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="147" y="315" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connect your Outlook mail, calendar, and files to Claude</text>
+<text x="147" y="335" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Anthropic</text>
+<line x1="105" y1="353" x2="565" y2="353" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="605" y="282" width="28" height="28" rx="7" fill="#0f9d58"/><text x="619.0" y="301.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">S</text>
+<text x="647" y="293" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Google Sheets</text>
+<circle cx="759.8816" cy="288" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="756.8816,288 758.8816,290.1 762.8816,285.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="647" y="315" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Read, analyze, and update your spreadsheets</text>
+<text x="647" y="335" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Google</text>
+<line x1="605" y1="353" x2="1065" y2="353" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="105" y="370" width="28" height="28" rx="7" fill="#7d2ae8"/><text x="119.0" y="389.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">C</text>
+<text x="147" y="381" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Canva</text>
+<circle cx="203.2768" cy="376" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="200.2768,376 202.2768,378.1 206.2768,373.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="147" y="403" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Search, create, autofill, and export Canva designs</text>
+<text x="147" y="423" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Canva</text>
+<line x1="105" y1="441" x2="565" y2="441" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="605" y="370" width="28" height="28" rx="7" fill="#4a154b"/><text x="619.0" y="389.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">S</text>
+<text x="647" y="381" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Slack</text>
+<circle cx="698.8864" cy="376" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="695.8864,376 697.8864,378.1 701.8864,373.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="647" y="403" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Send messages, create canvases, and fetch Slack data</text>
+<text x="647" y="423" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Slack</text>
+<line x1="605" y1="441" x2="1065" y2="441" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="105" y="458" width="28" height="28" rx="7" fill="#ffffff"/><text x="119.0" y="477.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#111" font-weight="700" text-anchor="middle">N</text>
+<text x="147" y="469" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Notion</text>
+<circle cx="204.2176" cy="464" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="201.2176,464 203.2176,466.1 207.2176,461.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="147" y="491" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connect your Notion workspace to search, update, and…</text>
+<text x="147" y="511" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Notion</text>
+<line x1="105" y1="529" x2="565" y2="529" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="605" y="458" width="28" height="28" rx="7" fill="#4285f4"/><text x="619.0" y="477.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">D</text>
+<text x="647" y="469" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Google Docs</text>
+<circle cx="746.24" cy="464" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="743.24,464 745.24,466.1 749.24,461.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="647" y="491" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Edit, comment on, and summarize your documents</text>
+<text x="647" y="511" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Google</text>
+<line x1="605" y1="529" x2="1065" y2="529" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="105" y="546" width="28" height="28" rx="7" fill="#0052cc"/><text x="119.0" y="565.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">A</text>
+<text x="147" y="557" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Atlassian</text>
+<circle cx="224.7584" cy="552" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="221.7584,552 223.7584,554.1 227.7584,549.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="147" y="579" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Search, read and update Jira, Confluence, Bitbucket, Loo…</text>
+<text x="147" y="599" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Atlassian</text>
+<line x1="105" y1="617" x2="565" y2="617" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="605" y="546" width="28" height="28" rx="7" fill="#a259ff"/><text x="619.0" y="565.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">F</text>
+<text x="647" y="557" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Figma</text>
+<circle cx="703.12" cy="552" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="700.12,552 702.12,554.1 706.12,549.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="647" y="579" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Generate diagrams and better code from Figma context</text>
+<text x="647" y="599" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Figma</text>
+<line x1="605" y1="617" x2="1065" y2="617" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="105" y="634" width="28" height="28" rx="7" fill="#2a2a2a"/><text x="119.0" y="653.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">&lt;&gt;</text>
+<text x="147" y="645" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Superpowers</text>
+<circle cx="251.4144" cy="640" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="248.4144,640 250.4144,642.1 254.4144,637.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="147" y="667" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Core skills library for Claude Code: TDD, debugging,…</text>
+<text x="147" y="687" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Hook &amp; skills  ·  obra/superpowers</text>
+<line x1="105" y1="705" x2="565" y2="705" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="605" y="634" width="28" height="28" rx="7" fill="#f4b400"/><text x="619.0" y="653.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">S</text>
+<text x="647" y="645" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Google Slides</text>
+<circle cx="754.08" cy="640" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="751.08,640 753.08,642.1 757.08,637.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="647" y="667" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Read, edit, and add slides to your presentations</text>
+<text x="647" y="687" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Connector  ·  By Google</text>
+<line x1="605" y1="705" x2="1065" y2="705" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="105" y="722" width="28" height="28" rx="7" fill="#1c1c1c"/><text x="119.0" y="741.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">S</text>
+<text x="147" y="733" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Supabase</text>
+<circle cx="228.20800000000003" cy="728" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="225.20800000000003,728 227.20800000000003,730.1 231.20800000000003,725.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="147" y="755" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Manage databases, authentication, and storage</text>
+<text x="147" y="775" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start"></text>
+<rect x="605" y="722" width="28" height="28" rx="7" fill="#95bf47"/><text x="619.0" y="741.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.0" fill="#fff" font-weight="700" text-anchor="middle">S</text>
+<text x="647" y="733" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Shopify</text>
+<circle cx="712.528" cy="728" r="6" fill="none" stroke="#9b9b9b" stroke-width="1.2"/><polyline points="709.528,728 711.528,730.1 715.528,725.9" fill="none" stroke="#9b9b9b" stroke-width="1.2"/>
+<text x="647" y="755" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">Build, manage, and analyze your Shopify store</text>
+<text x="647" y="775" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start"></text>
+<rect x="0" y="0" width="1137" height="769" rx="0" fill="rgba(0,0,0,0.6)"/>
+<rect x="81" y="343" width="720" height="348" rx="16" fill="#303030" stroke="#3a3a3a" stroke-width="1"/>
+<text x="106" y="383" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="20" fill="#ececec" font-weight="500" text-anchor="start">Add custom connector</text>
+<line x1="762" y1="370" x2="774" y2="382" stroke="#ececec" stroke-width="1.6"/><line x1="762" y1="382" x2="774" y2="370" stroke="#ececec" stroke-width="1.6"/>
+<line x1="81" y1="408" x2="801" y2="408" stroke="#444" stroke-width="1"/>
+<text x="106" y="430" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Server URL</text>
+<text x="250" y="426" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" fill="#9b9b9b" font-weight="400" text-anchor="start">https://ai.subaro.pl/mcp/?key=lb1_683da2bc52f9…</text>
+<text x="106" y="472" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Name</text>
+<rect x="249" y="453" width="321" height="30" rx="7" fill="#3b3b3b" stroke="#257de0" stroke-width="1.5"/>
+<text x="262" y="473" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">pl_legal_base</text>
+<rect x="245" y="449" width="329" height="38" rx="10.0" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-dasharray="6 4" class="hl"/>
+<text x="106" y="528" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Sign-in method</text>
+<rect x="249" y="510" width="321" height="28" rx="7" fill="#3a3a3a"/>
+<text x="258" y="529" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">No sign-in</text>
+<rect x="334" y="515" width="70" height="18" rx="9" fill="#4a4a4a"/>
+<text x="369" y="528" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="12" fill="#9b9b9b" font-weight="400" text-anchor="middle">Detected</text>
+<polyline points="547,522.0 551,526.0 555,522.0" fill="none" stroke="#9b9b9b" stroke-width="1.5"/>
+<circle cx="586" cy="524" r="6.5" fill="none" stroke="#9b9b9b" stroke-width="1.3"/><line x1="586" y1="523" x2="586" y2="527.5" stroke="#9b9b9b" stroke-width="1.4"/><circle cx="586" cy="520.5" r="0.9" fill="#9b9b9b"/>
+<text x="106" y="584" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Other options</text>
+<rect x="249" y="566" width="149" height="48" rx="7" fill="#4a4a4a"/>
+<line x1="258" y1="590" x2="268" y2="590" stroke="#ececec" stroke-width="1.5"/><line x1="263" y1="585" x2="263" y2="595" stroke="#ececec" stroke-width="1.5"/>
+<text x="275" y="585" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Add extra</text>
+<text x="275" y="605" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">header</text>
+<circle cx="415" cy="590" r="6.5" fill="none" stroke="#9b9b9b" stroke-width="1.3"/><line x1="415" y1="589" x2="415" y2="593.5" stroke="#9b9b9b" stroke-width="1.4"/><circle cx="415" cy="586.5" r="0.9" fill="#9b9b9b"/>
+<rect x="672" y="637" width="50" height="28" rx="7" fill="#4f4f4f"/><text x="697.0" y="656.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="500" text-anchor="middle">Back</text>
+<rect x="731" y="637" width="45" height="28" rx="7" fill="#f0f0f0"/><text x="753.5" y="656.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#111" font-weight="500" text-anchor="middle">Add</text>
+<rect x="727" y="633" width="53" height="36" rx="10.0" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-dasharray="6 4" class="hl"/>
+</svg>

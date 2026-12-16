@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1326" height="781" viewBox="0 0 1326 781">
+<rect x="0" y="0" width="1326" height="781" rx="0" fill="#000000"/>
+<text x="324" y="50" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="23" fill="#ececec" font-weight="400" text-anchor="start">Plugins</text>
+<rect x="760" y="23" width="240" height="36" rx="18" fill="none" stroke="#444" stroke-width="1"/>
+<circle cx="782" cy="40" r="5.5" fill="none" stroke="#ececec" stroke-width="1.6"/><line x1="786" y1="44" x2="790" y2="48" stroke="#ececec" stroke-width="1.6"/>
+<text x="800" y="46" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Search plugins</text>
+<rect x="1012" y="23" width="80" height="36" rx="18" fill="#efefef"/>
+<text x="1040" y="46" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#111" font-weight="500" text-anchor="middle">Add</text>
+<polyline points="1063,39.0 1067,43.0 1071,39.0" fill="none" stroke="#111" stroke-width="1.5"/>
+<rect x="324" y="79" width="80" height="36" rx="18" fill="#222"/>
+<text x="364" y="102" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle">Plugins</text>
+<text x="441" y="102" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle">Skills</text>
+<text x="984" y="102" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="middle">Manage</text>
+<line x1="1017.5" y1="100.5" x2="1024.5" y2="93.5" stroke="#9b9b9b" stroke-width="1.4"/><polyline points="1020.3,93.5 1024.5,93.5 1024.5,97.7" fill="none" stroke="#9b9b9b" stroke-width="1.4"/>
+<line x1="1049" y1="88" x2="1049" y2="106" stroke="#444" stroke-width="1"/>
+<line x1="1067" y1="92" x2="1081" y2="92" stroke="#9b9b9b" stroke-width="1.4"/><line x1="1069.5" y1="97" x2="1078.5" y2="97" stroke="#9b9b9b" stroke-width="1.4"/><line x1="1072" y1="102" x2="1076" y2="102" stroke="#9b9b9b" stroke-width="1.4"/>
+<text x="324" y="152" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18" fill="#ececec" font-weight="400" text-anchor="start"><tspan>Popular</tspan><tspan dx="8" fill="#9b9b9b" font-size="20">›</tspan></text>
+<rect x="324" y="198.0" width="36" height="36" rx="8" fill="#ea4335" stroke="#333" stroke-width="1"/><text x="342.0" y="222.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">M</text>
+<text x="371" y="209.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Gmail</text>
+<text x="371" y="233.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Read and manage Gmail</text>
+<line x1="663" y1="216.0" x2="677" y2="216.0" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="209.0" x2="670" y2="223.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="198.0" width="36" height="36" rx="8" fill="#34a853" stroke="#333" stroke-width="1"/><text x="746.0" y="222.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">D</text>
+<text x="775" y="209.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Google Drive</text>
+<text x="775" y="233.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Drive, Docs, Sheets or Slides</text>
+<line x1="1067" y1="216.0" x2="1081" y2="216.0" stroke="#ececec" stroke-width="1.5"/><line x1="1074" y1="209.0" x2="1074" y2="223.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="324" y="270.5" width="36" height="36" rx="8" fill="#4285f4" stroke="#333" stroke-width="1"/><text x="342.0" y="294.98" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">31</text>
+<text x="371" y="281.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Google Calendar</text>
+<text x="371" y="305.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Manage Google Calendar events</text>
+<line x1="663" y1="288.5" x2="677" y2="288.5" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="281.5" x2="670" y2="295.5" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="270.5" width="36" height="36" rx="8" fill="#0078d4" stroke="#333" stroke-width="1"/><text x="746.0" y="294.98" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">O</text>
+<text x="775" y="281.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Outlook Email</text>
+<text x="775" y="305.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Triage Outlook inboxes</text>
+<line x1="1067" y1="288.5" x2="1081" y2="288.5" stroke="#ececec" stroke-width="1.5"/><line x1="1074" y1="281.5" x2="1074" y2="295.5" stroke="#ececec" stroke-width="1.5"/>
+<rect x="324" y="343.0" width="36" height="36" rx="8" fill="#ffffff" stroke="#333" stroke-width="1"/><text x="342.0" y="367.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#111" font-weight="700" text-anchor="middle">GH</text>
+<text x="371" y="354.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">GitHub</text>
+<text x="371" y="378.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Triage PRs, issues, CI, and publish flows</text>
+<line x1="663" y1="361.0" x2="677" y2="361.0" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="354.0" x2="670" y2="368.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="343.0" width="36" height="36" rx="8" fill="#e0201b" stroke="#333" stroke-width="1"/><text x="746.0" y="367.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">♥</text>
+<text x="775" y="354.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Health</text>
+<text x="775" y="378.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Explore your health data</text>
+<circle cx="1074" cy="361.0" r="6.5" fill="none" stroke="#9b9b9b" stroke-width="1.3"/><line x1="1074" y1="360.0" x2="1074" y2="364.5" stroke="#9b9b9b" stroke-width="1.4"/><circle cx="1074" cy="357.5" r="0.9" fill="#9b9b9b"/>
+<text x="324" y="446" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18" fill="#ececec" font-weight="400" text-anchor="start"><tspan>New &amp; Noteworthy</tspan><tspan dx="8" fill="#9b9b9b" font-size="20">›</tspan></text>
+<rect x="324" y="492.0" width="36" height="36" rx="8" fill="#5a31f4" stroke="#333" stroke-width="1"/><text x="342.0" y="516.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">S</text>
+<text x="371" y="503.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Shop</text>
+<text x="371" y="527.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Shop millions of stores</text>
+<line x1="663" y1="510.0" x2="677" y2="510.0" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="503.0" x2="670" y2="517.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="492.0" width="36" height="36" rx="8" fill="#003580" stroke="#333" stroke-width="1"/><text x="746.0" y="516.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">B.</text>
+<text x="775" y="503.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Booking.com</text>
+<text x="775" y="527.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Find all best stays and more.</text>
+<line x1="1067" y1="510.0" x2="1081" y2="510.0" stroke="#ececec" stroke-width="1.5"/><line x1="1074" y1="503.0" x2="1074" y2="517.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="324" y="564.5" width="36" height="36" rx="8" fill="#1e90ff" stroke="#333" stroke-width="1"/><text x="342.0" y="588.98" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">@</text>
+<text x="371" y="575.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">iCloud Mail</text>
+<text x="371" y="599.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Read and manage iCloud email</text>
+<line x1="663" y1="582.5" x2="677" y2="582.5" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="575.5" x2="670" y2="589.5" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="564.5" width="36" height="36" rx="8" fill="#ffffff" stroke="#333" stroke-width="1"/><text x="746.0" y="588.98" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#111" font-weight="700" text-anchor="middle">1</text>
+<text x="775" y="575.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">iCloud Calendar</text>
+<text x="775" y="599.5" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Read and manage iCloud events</text>
+<line x1="1067" y1="582.5" x2="1081" y2="582.5" stroke="#ececec" stroke-width="1.5"/><line x1="1074" y1="575.5" x2="1074" y2="589.5" stroke="#ececec" stroke-width="1.5"/>
+<rect x="324" y="637.0" width="36" height="36" rx="8" fill="#111111" stroke="#333" stroke-width="1"/><text x="342.0" y="661.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">II</text>
+<text x="371" y="648.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">ElevenLabs</text>
+<text x="371" y="672.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Voice agents and media</text>
+<line x1="663" y1="655.0" x2="677" y2="655.0" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="648.0" x2="670" y2="662.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="637.0" width="36" height="36" rx="8" fill="#f5a623" stroke="#333" stroke-width="1"/><text x="746.0" y="661.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">T</text>
+<text x="775" y="648.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Tripsy</text>
+<text x="775" y="672.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Plan and organize your trips</text>
+<line x1="1067" y1="655.0" x2="1081" y2="655.0" stroke="#ececec" stroke-width="1.5"/><line x1="1074" y1="648.0" x2="1074" y2="662.0" stroke="#ececec" stroke-width="1.5"/>
+<text x="324" y="740" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18" fill="#ececec" font-weight="400" text-anchor="start"><tspan>Small Business</tspan><tspan dx="8" fill="#9b9b9b" font-size="20">›</tspan></text>
+<rect x="324" y="786.0" width="36" height="36" rx="8" fill="#0061ff" stroke="#333" stroke-width="1"/><text x="342.0" y="810.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">D</text>
+<text x="371" y="797.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">Dropbox</text>
+<text x="371" y="821.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Store and share files</text>
+<line x1="663" y1="804.0" x2="677" y2="804.0" stroke="#ececec" stroke-width="1.5"/><line x1="670" y1="797.0" x2="670" y2="811.0" stroke="#ececec" stroke-width="1.5"/>
+<rect x="728" y="786.0" width="36" height="36" rx="8" fill="#ff7a59" stroke="#333" stroke-width="1"/><text x="746.0" y="810.48" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="18.0" fill="#fff" font-weight="700" text-anchor="middle">H</text>
+<text x="775" y="797.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="16" fill="#ececec" font-weight="400" text-anchor="start">HubSpot</text>
+<text x="775" y="821.0" font-family="Ubuntu, Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start">Insights to action in HubSpot</text>
+<line x1="1067" y1="804.0" x2="1081" y2="804.0" stroke="#ececec" stroke-width="1.5"/><line x1="1074" y1="797.0" x2="1074" y2="811.0" stroke="#ececec" stroke-width="1.5"/>
+</svg>

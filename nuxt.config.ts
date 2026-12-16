@@ -43,7 +43,8 @@ export default defineNuxtConfig({
     umami: {
         id: 'my-w3b517e-id',
         host: 'https://cloud.umami.is',
-        autoTrack: true,
+        // Page views are sent by app/plugins/umami-views.client.ts, which masks the key of /asystent/<key>.
+        autoTrack: false,
         // proxy: 'cloak',
         // useDirective: true,
         ignoreLocalhost: true,
@@ -62,12 +63,18 @@ export default defineNuxtConfig({
     runtimeConfig: {
         // Private keys are only available on the server
         // apiSecret: '123'
+        // LB (legal database) API, called only from the server (agent activity page): NUXT_LB_API_URL
+        lbApiUrl: 'https://ai.subaro.pl',
+        // Shared with LB (LB_PROXY_SECRET, NUXT_LB_PROXY_SECRET here): with it LB limits key requests per visitor
+        lbProxySecret: '',
 
         // Public keys that are exposed to the client
         public: {
             blogUrl: process.env.NUXT_PUBLIC_BLOG_URL || 'https://default-blog-url.com',
             baseDomain: process.env.NUXT_PUBLIC_DOMAIN || 'http://localhost:3000',
             apiBaseUrl: process.env.NUXT_BACKEND_API,
+            // MCP endpoint of LB, shown in the /asystent wizard: NUXT_PUBLIC_MCP_URL
+            mcpUrl: 'https://ai.subaro.pl/mcp/',
         }
     },
 
@@ -103,9 +110,15 @@ export default defineNuxtConfig({
     site: {
         url: process.env.NUXT_PUBLIC_DOMAIN || 'https://example.com',
     },
+    // Regulamin and Polityka prywatności are PDFs outside the repository (app/constants/legal.ts); old links keep working.
+    routeRules: {
+        '/regulamin': {redirect: 'https://subaro.s3.pl-waw.scw.cloud/docs/regulamin.pdf'},
+        '/polityka-prywatnosci': {redirect: 'https://subaro.s3.pl-waw.scw.cloud/docs/polityka-prywatnosci.pdf'},
+    },
     sitemap: {
         experimentalCompression: true,
-        exclude: ['/dev/**', '/raw/**'],
+        // /asystent (the description) is listed; the wizard and the activity pages (/asystent/<key>) are not.
+        exclude: ['/dev/**', '/raw/**', '/asystent/start'],
     },
     nitro: {
         publicAssets: [
