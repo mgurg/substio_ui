@@ -19,6 +19,14 @@
       />
 
       <UButton
+          label="Asystent AI"
+          variant="ghost"
+          color="neutral"
+          to="/asystent"
+          class="hidden lg:block"
+      />
+
+      <UButton
           label="Dodaj ogłoszenie"
           variant="subtle"
           class="hidden lg:block"
@@ -29,6 +37,14 @@
     </template>
 
     <template #body>
+      <UButton
+          class="mt-4"
+          label="Asystent AI"
+          variant="ghost"
+          color="neutral"
+          block
+          to="/asystent"
+      />
       <UButton
           class="mt-4"
           label="Dodaj ogłoszenie"

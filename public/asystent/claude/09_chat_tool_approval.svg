@@ -1,0 +1,42 @@
+<svg word-spacing="0.8" xmlns="http://www.w3.org/2000/svg" width="1326" height="781" viewBox="0 0 1326 781">
+<style>.hl{animation:hl-march 1s linear infinite,hl-pulse 1.6s ease-in-out infinite}@keyframes hl-march{to{stroke-dashoffset:-20}}@keyframes hl-pulse{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){.hl{animation:none}}</style>
+<rect x="0" y="0" width="1326" height="781" rx="0" fill="#191919"/>
+<text x="8" y="27" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Sprawdzanie możliwości pl_legal_base</text>
+<circle cx="274" cy="22" r="1.6" fill="#9b9b9b"/><circle cx="280" cy="22" r="1.6" fill="#9b9b9b"/><circle cx="286" cy="22" r="1.6" fill="#9b9b9b"/>
+<rect x="686" y="9" width="178" height="26" rx="7" fill="#2a2a2a"/>
+<text x="694" y="27" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start"><tspan fill="#9b9b9b">Free plan · </tspan><tspan fill="#6aabf1" text-decoration="underline">Upgrade</tspan></text>
+<line x1="843" y1="17" x2="853" y2="27" stroke="#9b9b9b" stroke-width="1.6"/><line x1="843" y1="27" x2="853" y2="17" stroke="#9b9b9b" stroke-width="1.6"/>
+<line x1="0" y1="44" x2="1326" y2="44" stroke="#2c2c2c" stroke-width="1"/>
+<rect x="770" y="81" width="372" height="45" rx="12" fill="#252525"/>
+<text x="785" y="109" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14.5" fill="#ececec" font-weight="400" text-anchor="start">pl_legal_base - sprawdz co może dla mnie zrobić?</text>
+<circle cx="420" cy="174" r="6.5" fill="none" stroke="#e8a33d" stroke-width="1.5"/><circle cx="420" cy="174" r="4" fill="#e8a33d"/>
+<rect x="434" y="164" width="115" height="21" rx="10" fill="#2b2519"/>
+<text x="491" y="179" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="12.5" fill="#e8a33d" font-weight="400" text-anchor="middle">Needs your input</text>
+<polyline points="555,172.0 559,176.0 563,172.0" fill="none" stroke="#9b9b9b" stroke-width="1.5"/>
+<rect x="442" y="196" width="700" height="463" rx="12" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+<text x="454" y="219" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start"><tspan>Sprawdzanie, czy w pliku SAOS są orzeczenia</tspan><tspan dx="6" font-size="16">›</tspan></text>
+<line x1="443" y1="232" x2="1141" y2="232" stroke="#262626" stroke-width="1"/>
+<text x="454" y="256" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start"><tspan>Searched available tools</tspan><tspan dx="6" font-size="16">›</tspan></text>
+<line x1="443" y1="269" x2="1141" y2="269" stroke="#262626" stroke-width="1"/>
+<text x="454" y="293" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#9b9b9b" font-weight="400" text-anchor="start"><tspan>Sprawdzanie wyszukiwania przepisów budowlanych</tspan><tspan dx="6" font-size="16">›</tspan></text>
+<line x1="443" y1="306" x2="1141" y2="306" stroke="#262626" stroke-width="1"/>
+<text x="454" y="330" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start"><tspan fill="#9b9b9b">Resolve Citation  </tspan><tspan fill="#e8a33d">Needs approval</tspan></text>
+<polyline points="677.0736,323.0 681.0736,327.0 685.0736,323.0" fill="none" stroke="#e8a33d" stroke-width="1.5"/>
+<rect x="464" y="347" width="360" height="291" rx="12" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+<rect x="620" y="371" width="48" height="48" rx="10.56" fill="#171717" stroke="#333" stroke-width="1"/><path d="M630.56,402.68 L639.2,388.28 L646.88,400.76 L651.68,393.08 L658.4,402.68 Z" fill="none" stroke="#22c55e" stroke-width="2.88" stroke-linejoin="round"/>
+<text x="644" y="457" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle"><tspan>Claude wants to use </tspan><tspan font-weight="600">Resolve</tspan></text>
+<text x="644" y="477" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="middle"><tspan font-weight="600">Citation</tspan><tspan> from </tspan><tspan font-weight="600">pl_legal_base</tspan></text>
+<rect x="488" y="507" width="312" height="28" rx="7" fill="#404040"/><text x="644.0" y="526.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="500" text-anchor="middle"></text>
+<rect x="488" y="547" width="312" height="28" rx="7" fill="#404040"/><text x="644.0" y="566.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="500" text-anchor="middle"></text>
+<rect x="488" y="587" width="312" height="28" rx="7" fill="#efefef"/><text x="644.0" y="606.04" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="500" text-anchor="middle"></text>
+<text x="611.1595" y="526" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Deny</text>
+<rect x="649.9404999999999" y="513" width="26.9" height="16" rx="3" fill="none" stroke="#666" stroke-width="1"/><text x="663.3905" y="525" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="11" fill="#9b9b9b" font-weight="400" text-anchor="middle">Esc</text>
+<text x="550.735" y="566" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#ececec" font-weight="400" text-anchor="start">Always allow</text>
+<rect x="644.265" y="553" width="33.2" height="16" rx="3" fill="none" stroke="#666" stroke-width="1"/><text x="660.865" y="565" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="11" fill="#9b9b9b" font-weight="400" text-anchor="middle">Ctrl</text>
+<rect x="680.465" y="553" width="39.5" height="16" rx="3" fill="none" stroke="#666" stroke-width="1"/><text x="700.215" y="565" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="11" fill="#9b9b9b" font-weight="400" text-anchor="middle">Shift</text>
+<rect x="722.965" y="553" width="14.3" height="16" rx="3" fill="none" stroke="#666" stroke-width="1"/><text x="730.115" y="565" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="11" fill="#9b9b9b" font-weight="400" text-anchor="middle">⏎</text>
+<text x="579.7025" y="606" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="14" fill="#111" font-weight="400" text-anchor="start">Allow once</text>
+<rect x="657.7975" y="593" width="33.2" height="16" rx="3" fill="none" stroke="#888" stroke-width="1"/><text x="674.3975" y="605" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="11" fill="#444" font-weight="400" text-anchor="middle">Ctrl</text>
+<rect x="693.9975000000001" y="593" width="14.3" height="16" rx="3" fill="none" stroke="#888" stroke-width="1"/><text x="701.1475" y="605" font-family="Inter, system-ui, 'Segoe UI', Roboto, Ubuntu, sans-serif" font-size="11" fill="#444" font-weight="400" text-anchor="middle">⏎</text>
+<rect x="484" y="543" width="320" height="36" rx="10.0" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-dasharray="6 4" class="hl"/>
+</svg>

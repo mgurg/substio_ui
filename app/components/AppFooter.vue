@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import type {NavigationMenuItem} from '@nuxt/ui'
-
+import {PRIVACY_URL, TERMS_URL} from '~/constants/legal'
 
 const items: NavigationMenuItem[] = [
   {
     label: 'Regulamin',
-    to: '/subaro_rf.pdf',
+    to: TERMS_URL,
     target: '_blank'
   },
   {
     label: 'Polityka prywatności',
-    to: '/subaro_ppf.pdf',
+    to: PRIVACY_URL,
     target: '_blank'
+  },
+  {
+    label: 'Asystent AI',
+    to: '/asystent'
   },
   {
     label: 'Blog',

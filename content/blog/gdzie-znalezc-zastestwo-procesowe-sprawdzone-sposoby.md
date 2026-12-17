@@ -29,7 +29,7 @@ To rozwiązanie sprawdza się szczególnie wtedy, gdy:
 
 - szukasz zastępstwa w innym mieście
 - nie masz czasu na pisanie do wielu osób
-- chcesz mieć dostęp do aktualnych ogłoszeń v jednym miejscu
+- chcesz mieć dostęp do aktualnych ogłoszeń w jednym miejscu
 
 > W praktyce to obecnie najszybszy sposób, by znaleźć zastępstwo procesowe.
 
@@ -94,7 +94,7 @@ Jeśli często korzystasz z substytucji, warto rozważyć **stałą współprac�
 - ograniczona dostępność terminowa
 - brak elastyczności przy wielu rozprawach jednocześnie
 
-To rozwiązanie sprawdza się głównie v kancelariach, które **regularnie delegują zastępstwa**.
+To rozwiązanie sprawdza się głównie w kancelariach, które **regularnie delegują zastępstwa**.
 
 ---
 
