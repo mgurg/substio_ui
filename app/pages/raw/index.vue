@@ -69,6 +69,7 @@
 import {computed, ref, watch, onActivated, onMounted} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 import {offerListRawOffers} from "@/client"
+import {adminApi} from "@/utils/adminApi"
 import type {OfferStatus, RawOfferIndexResponse} from '@/client/types.gen.ts'
 import {useIntersectionObserver} from '@vueuse/core'
 
@@ -147,6 +148,7 @@ const fetchOffers = async (options: { reset?: boolean } = {}): Promise<void> => 
   const offset = offers.value.length
 
   const response = await offerListRawOffers({
+    ...adminApi,
     query: {
       offset,
       limit: limit.value,

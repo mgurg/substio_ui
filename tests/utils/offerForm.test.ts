@@ -115,7 +115,6 @@ describe("offerForm helpers", () => {
       date: "2024-01-01",
       hour: "09:00",
       invoiceRequired: false,
-      submitEmail: true,
       placeCategory: "court",
       facility: {name: "Court A", value: "f-1"},
     }
@@ -129,7 +128,6 @@ describe("offerForm helpers", () => {
       date: "2024-01-01",
       hour: "09:00",
       invoice: false,
-      submit_email: true,
       place_name: "Court A",
       facility_uuid: "f-1",
     })

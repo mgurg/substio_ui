@@ -95,6 +95,8 @@ describe("maskActivityKey", () => {
     ["/asystent/start", "/asystent/start"],
     ["/asystent", "/asystent"],
     ["/asystent/starting-not-a-page", "/asystent/[klucz]"],
+    [`https://subaro.pl/manage/0840b008/${"d".repeat(64)}`, "https://subaro.pl/manage/0840b008/[token]"],
+    [`/substytucje-procesowe/manage-0840b008?token=${"d".repeat(64)}`, "/substytucje-procesowe/manage-0840b008?token=[token]"],
   ])("%s", (url, expected) => expect(maskActivityKey(url)).toBe(expected))
 })
 

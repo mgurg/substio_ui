@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { DefaultReadRootData, DefaultReadRootResponses, HealthcheckHealthCheckData, HealthcheckHealthCheckResponses, OfferAcceptOfferData, OfferAcceptOfferErrors, OfferAcceptOfferResponses, OfferCreateOfferData, OfferCreateOfferErrors, OfferCreateOfferResponses, OfferCreateRawOfferData, OfferCreateRawOfferErrors, OfferCreateRawOfferResponses, OfferGetLegalRolesData, OfferGetLegalRolesResponses, OfferGetOfferByIdData, OfferGetOfferByIdErrors, OfferGetOfferByIdResponses, OfferGetOfferEmailData, OfferGetOfferEmailErrors, OfferGetOfferEmailResponses, OfferGetRawOfferData, OfferGetRawOfferErrors, OfferGetRawOfferResponses, OfferGetSimilarOffersByUserData, OfferGetSimilarOffersByUserErrors, OfferGetSimilarOffersByUserResponses, OfferListMapOffersData, OfferListMapOffersResponses, OfferListOffersData, OfferListOffersErrors, OfferListOffersResponses, OfferListRawOffersData, OfferListRawOffersErrors, OfferListRawOffersResponses, OfferOffersCountData, OfferOffersCountResponses, OfferParseRawOfferData, OfferParseRawOfferErrors, OfferParseRawOfferResponses, OfferRejectOfferData, OfferRejectOfferErrors, OfferRejectOfferResponses, OfferUpdateOfferData, OfferUpdateOfferErrors, OfferUpdateOfferResponses, PlaceCreateCityData, PlaceCreateCityErrors, PlaceCreateCityResponses, PlaceCreatePlaceData, PlaceCreatePlaceErrors, PlaceCreatePlaceResponses, PlaceGetCitiesData, PlaceGetCitiesErrors, PlaceGetCitiesResponses, PlaceGetCityData, PlaceGetCityErrors, PlaceGetCityResponses, PlaceGetFacilitiesData, PlaceGetFacilitiesErrors, PlaceGetFacilitiesResponses, PlaceGetFacilityData, PlaceGetFacilityErrors, PlaceGetFacilityResponses } from './types.gen';
+import type { OfferCancelManagedOfferData, OfferCancelManagedOfferErrors, OfferCancelManagedOfferResponses, OfferCreateOfferData, OfferCreateOfferErrors, OfferCreateOfferResponses, OfferGetLegalRolesData, OfferGetLegalRolesResponses, OfferGetManagedOfferData, OfferGetManagedOfferErrors, OfferGetManagedOfferResponses, OfferGetOfferByIdData, OfferGetOfferByIdErrors, OfferGetOfferByIdResponses, OfferGetOfferEmailData, OfferGetOfferEmailErrors, OfferGetOfferEmailResponses, OfferGetRawOfferData, OfferGetRawOfferErrors, OfferGetRawOfferResponses, OfferGetSimilarOffersByUserData, OfferGetSimilarOffersByUserErrors, OfferGetSimilarOffersByUserResponses, OfferListMapOffersData, OfferListMapOffersResponses, OfferListOffersData, OfferListOffersErrors, OfferListOffersResponses, OfferListRawOffersData, OfferListRawOffersErrors, OfferListRawOffersResponses, OfferOffersCountData, OfferOffersCountResponses, OfferUpdateOfferData, OfferUpdateOfferErrors, OfferUpdateOfferResponses, PlaceCreateCityData, PlaceCreateCityErrors, PlaceCreateCityResponses, PlaceCreatePlaceData, PlaceCreatePlaceErrors, PlaceCreatePlaceResponses, PlaceGetCitiesData, PlaceGetCitiesErrors, PlaceGetCitiesResponses, PlaceGetCityData, PlaceGetCityErrors, PlaceGetCityResponses, PlaceGetFacilitiesData, PlaceGetFacilitiesErrors, PlaceGetFacilitiesResponses, PlaceGetFacilityData, PlaceGetFacilityErrors, PlaceGetFacilityResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -96,20 +96,6 @@ export const offerListRawOffers = <ThrowOnError extends boolean = false>(options
 });
 
 /**
- * Create Raw Offer
- */
-export const offerCreateRawOffer = <ThrowOnError extends boolean = false>(options: Options<OfferCreateRawOfferData, ThrowOnError>): RequestResult<OfferCreateRawOfferResponses, OfferCreateRawOfferErrors, ThrowOnError> => (options.client ?? client).post<OfferCreateRawOfferResponses, OfferCreateRawOfferErrors, ThrowOnError>({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/offers/raw',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
  * List Map Offers
  */
 export const offerListMapOffers = <ThrowOnError extends boolean = false>(options?: Options<OfferListMapOffersData, ThrowOnError>): RequestResult<OfferListMapOffersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<OfferListMapOffersResponses, unknown, ThrowOnError>({
@@ -150,30 +136,21 @@ export const offerGetRawOffer = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * Parse Raw Offer
+ * Get Managed Offer
  */
-export const offerParseRawOffer = <ThrowOnError extends boolean = false>(options: Options<OfferParseRawOfferData, ThrowOnError>): RequestResult<OfferParseRawOfferResponses, OfferParseRawOfferErrors, ThrowOnError> => (options.client ?? client).get<OfferParseRawOfferResponses, OfferParseRawOfferErrors, ThrowOnError>({
+export const offerGetManagedOffer = <ThrowOnError extends boolean = false>(options: Options<OfferGetManagedOfferData, ThrowOnError>): RequestResult<OfferGetManagedOfferResponses, OfferGetManagedOfferErrors, ThrowOnError> => (options.client ?? client).get<OfferGetManagedOfferResponses, OfferGetManagedOfferErrors, ThrowOnError>({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/offers/raw/{offer_uuid}/parse',
+    url: '/offers/{offer_uuid}/manage',
     ...options
 });
 
 /**
- * Accept Offer
+ * Cancel Managed Offer
  */
-export const offerAcceptOffer = <ThrowOnError extends boolean = false>(options: Options<OfferAcceptOfferData, ThrowOnError>): RequestResult<OfferAcceptOfferResponses, OfferAcceptOfferErrors, ThrowOnError> => (options.client ?? client).patch<OfferAcceptOfferResponses, OfferAcceptOfferErrors, ThrowOnError>({
+export const offerCancelManagedOffer = <ThrowOnError extends boolean = false>(options: Options<OfferCancelManagedOfferData, ThrowOnError>): RequestResult<OfferCancelManagedOfferResponses, OfferCancelManagedOfferErrors, ThrowOnError> => (options.client ?? client).post<OfferCancelManagedOfferResponses, OfferCancelManagedOfferErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/offers/raw/{offer_uuid}/accept',
-    ...options
-});
-
-/**
- * Reject Offer
- */
-export const offerRejectOffer = <ThrowOnError extends boolean = false>(options: Options<OfferRejectOfferData, ThrowOnError>): RequestResult<OfferRejectOfferResponses, OfferRejectOfferErrors, ThrowOnError> => (options.client ?? client).patch<OfferRejectOfferResponses, OfferRejectOfferErrors, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/offers/raw/{offer_uuid}/reject',
+    url: '/offers/{offer_uuid}/cancel',
     ...options
 });
 
@@ -242,23 +219,5 @@ export const placeGetCities = <ThrowOnError extends boolean = false>(options: Op
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/places/city/{city_name}',
-    ...options
-});
-
-/**
- * Read Root
- */
-export const defaultReadRoot = <ThrowOnError extends boolean = false>(options?: Options<DefaultReadRootData, ThrowOnError>): RequestResult<DefaultReadRootResponses, unknown, ThrowOnError> => (options?.client ?? client).get<DefaultReadRootResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/',
-    ...options
-});
-
-/**
- * Perform a Health Check
- */
-export const healthcheckHealthCheck = <ThrowOnError extends boolean = false>(options?: Options<HealthcheckHealthCheckData, ThrowOnError>): RequestResult<HealthcheckHealthCheckResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthcheckHealthCheckResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/health',
     ...options
 });

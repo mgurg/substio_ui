@@ -157,16 +157,6 @@ export type HttpValidationError = {
 };
 
 /**
- * HealthCheck
- */
-export type HealthCheck = {
-    /**
-     * Status
-     */
-    status?: string;
-};
-
-/**
  * LegalRoleIndexResponse
  */
 export type LegalRoleIndexResponse = {
@@ -228,16 +218,22 @@ export type OfferAdd = {
      * Invoice
      */
     invoice?: boolean | null;
-    /**
-     * Submit Email
-     */
-    submit_email?: boolean | null;
     status?: OfferStatus | null;
     source?: SourceType | null;
     /**
      * Email
      */
     email?: string | null;
+};
+
+/**
+ * OfferCreated
+ */
+export type OfferCreated = {
+    /**
+     * Email Sent
+     */
+    email_sent: boolean;
 };
 
 /**
@@ -337,33 +333,6 @@ export type OfferMapResponse = {
 };
 
 /**
- * OfferRawAdd
- */
-export type OfferRawAdd = {
-    /**
-     * Raw Data
-     */
-    raw_data: string;
-    /**
-     * Author
-     */
-    author: string;
-    /**
-     * Author Uid
-     */
-    author_uid: string;
-    /**
-     * Offer Uid
-     */
-    offer_uid: string;
-    /**
-     * Timestamp
-     */
-    timestamp: string;
-    source: SourceType;
-};
-
-/**
  * OfferStatus
  */
 export type OfferStatus = 'imported' | 'new' | 'draft' | 'spam' | 'postponed' | 'accepted' | 'rejected' | 'active';
@@ -416,10 +385,6 @@ export type OfferUpdate = {
      * Invoice
      */
     invoice?: boolean | null;
-    /**
-     * Submit Email
-     */
-    submit_email?: boolean | null;
     status?: OfferStatus | null;
     /**
      * Email
@@ -465,22 +430,6 @@ export type OffersPaginated = {
      * Limit
      */
     limit: number;
-};
-
-/**
- * ParseResponse
- */
-export type ParseResponse = {
-    /**
-     * Success
-     */
-    success: boolean;
-    data?: SubstitutionOffer | null;
-    /**
-     * Error
-     */
-    error?: string | null;
-    usage?: UsageDetails | null;
 };
 
 /**
@@ -614,6 +563,16 @@ export type RawOfferIndexResponse = {
      * Place Name
      */
     place_name?: string | null;
+    /**
+     * Invoice
+     */
+    invoice?: boolean | null;
+    city?: CityIndexResponse | null;
+    place?: PlaceIndexResponse | null;
+    /**
+     * Legal Roles
+     */
+    legal_roles?: Array<LegalRoleIndexResponse>;
 };
 
 /**
@@ -656,42 +615,6 @@ export type SimilarOfferIndexResponse = {
  * SourceType
  */
 export type SourceType = 'bot' | 'user';
-
-/**
- * SubstitutionOffer
- */
-export type SubstitutionOffer = {
-    /**
-     * Description
-     */
-    description?: string | null;
-    /**
-     * Email
-     */
-    email?: string | null;
-};
-
-/**
- * UsageDetails
- */
-export type UsageDetails = {
-    /**
-     * Input Tokens
-     */
-    input_tokens: number;
-    /**
-     * Output Tokens
-     */
-    output_tokens: number;
-    /**
-     * Total Tokens
-     */
-    total_tokens: number;
-    /**
-     * Elapsed Time
-     */
-    elapsed_time: number;
-};
 
 /**
  * ValidationError
@@ -823,6 +746,12 @@ export type OfferListOffersResponse = OfferListOffersResponses[keyof OfferListOf
 
 export type OfferCreateOfferData = {
     body: OfferAdd;
+    headers?: {
+        /**
+         * X-Admin-Key
+         */
+        'x-admin-key'?: string | null;
+    };
     path?: never;
     query?: never;
     url: '/offers';
@@ -841,8 +770,10 @@ export type OfferCreateOfferResponses = {
     /**
      * Successful Response
      */
-    201: unknown;
+    201: OfferCreated;
 };
+
+export type OfferCreateOfferResponse = OfferCreateOfferResponses[keyof OfferCreateOfferResponses];
 
 export type OfferGetOfferByIdData = {
     body?: never;
@@ -876,6 +807,12 @@ export type OfferGetOfferByIdResponse = OfferGetOfferByIdResponses[keyof OfferGe
 
 export type OfferUpdateOfferData = {
     body: OfferUpdate;
+    headers?: {
+        /**
+         * X-Admin-Key
+         */
+        'x-admin-key'?: string | null;
+    };
     path: {
         /**
          * Offer Uuid
@@ -906,6 +843,12 @@ export type OfferUpdateOfferResponse = OfferUpdateOfferResponses[keyof OfferUpda
 
 export type OfferListRawOffersData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Admin-Key
+         */
+        'x-admin-key'?: string | null;
+    };
     path?: never;
     query?: {
         /**
@@ -953,29 +896,6 @@ export type OfferListRawOffersResponses = {
 };
 
 export type OfferListRawOffersResponse = OfferListRawOffersResponses[keyof OfferListRawOffersResponses];
-
-export type OfferCreateRawOfferData = {
-    body: OfferRawAdd;
-    path?: never;
-    query?: never;
-    url: '/offers/raw';
-};
-
-export type OfferCreateRawOfferErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type OfferCreateRawOfferError = OfferCreateRawOfferErrors[keyof OfferCreateRawOfferErrors];
-
-export type OfferCreateRawOfferResponses = {
-    /**
-     * Successful Response
-     */
-    201: unknown;
-};
 
 export type OfferListMapOffersData = {
     body?: never;
@@ -1027,6 +947,12 @@ export type OfferGetOfferEmailResponse = OfferGetOfferEmailResponses[keyof Offer
 
 export type OfferGetSimilarOffersByUserData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Admin-Key
+         */
+        'x-admin-key'?: string | null;
+    };
     path: {
         /**
          * Offer Uuid
@@ -1059,6 +985,12 @@ export type OfferGetSimilarOffersByUserResponse = OfferGetSimilarOffersByUserRes
 
 export type OfferGetRawOfferData = {
     body?: never;
+    headers?: {
+        /**
+         * X-Admin-Key
+         */
+        'x-admin-key'?: string | null;
+    };
     path: {
         /**
          * Offer Uuid
@@ -1087,8 +1019,14 @@ export type OfferGetRawOfferResponses = {
 
 export type OfferGetRawOfferResponse = OfferGetRawOfferResponses[keyof OfferGetRawOfferResponses];
 
-export type OfferParseRawOfferData = {
+export type OfferGetManagedOfferData = {
     body?: never;
+    headers: {
+        /**
+         * X-Offer-Token
+         */
+        'x-offer-token': string;
+    };
     path: {
         /**
          * Offer Uuid
@@ -1096,29 +1034,35 @@ export type OfferParseRawOfferData = {
         offer_uuid: string;
     };
     query?: never;
-    url: '/offers/raw/{offer_uuid}/parse';
+    url: '/offers/{offer_uuid}/manage';
 };
 
-export type OfferParseRawOfferErrors = {
+export type OfferGetManagedOfferErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type OfferParseRawOfferError = OfferParseRawOfferErrors[keyof OfferParseRawOfferErrors];
+export type OfferGetManagedOfferError = OfferGetManagedOfferErrors[keyof OfferGetManagedOfferErrors];
 
-export type OfferParseRawOfferResponses = {
+export type OfferGetManagedOfferResponses = {
     /**
      * Successful Response
      */
-    200: ParseResponse;
+    200: OfferIndexResponse;
 };
 
-export type OfferParseRawOfferResponse = OfferParseRawOfferResponses[keyof OfferParseRawOfferResponses];
+export type OfferGetManagedOfferResponse = OfferGetManagedOfferResponses[keyof OfferGetManagedOfferResponses];
 
-export type OfferAcceptOfferData = {
+export type OfferCancelManagedOfferData = {
     body?: never;
+    headers: {
+        /**
+         * X-Offer-Token
+         */
+        'x-offer-token': string;
+    };
     path: {
         /**
          * Offer Uuid
@@ -1126,56 +1070,26 @@ export type OfferAcceptOfferData = {
         offer_uuid: string;
     };
     query?: never;
-    url: '/offers/raw/{offer_uuid}/accept';
+    url: '/offers/{offer_uuid}/cancel';
 };
 
-export type OfferAcceptOfferErrors = {
+export type OfferCancelManagedOfferErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type OfferAcceptOfferError = OfferAcceptOfferErrors[keyof OfferAcceptOfferErrors];
+export type OfferCancelManagedOfferError = OfferCancelManagedOfferErrors[keyof OfferCancelManagedOfferErrors];
 
-export type OfferAcceptOfferResponses = {
-    /**
-     * Successful Response
-     */
-    204: void;
-};
-
-export type OfferAcceptOfferResponse = OfferAcceptOfferResponses[keyof OfferAcceptOfferResponses];
-
-export type OfferRejectOfferData = {
-    body?: never;
-    path: {
-        /**
-         * Offer Uuid
-         */
-        offer_uuid: string;
-    };
-    query?: never;
-    url: '/offers/raw/{offer_uuid}/reject';
-};
-
-export type OfferRejectOfferErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type OfferRejectOfferError = OfferRejectOfferErrors[keyof OfferRejectOfferErrors];
-
-export type OfferRejectOfferResponses = {
+export type OfferCancelManagedOfferResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type OfferRejectOfferResponse = OfferRejectOfferResponses[keyof OfferRejectOfferResponses];
+export type OfferCancelManagedOfferResponse = OfferCancelManagedOfferResponses[keyof OfferCancelManagedOfferResponses];
 
 export type PlaceCreatePlaceData = {
     body: PlaceAdd;
@@ -1351,33 +1265,3 @@ export type PlaceGetCitiesResponses = {
 };
 
 export type PlaceGetCitiesResponse = PlaceGetCitiesResponses[keyof PlaceGetCitiesResponses];
-
-export type DefaultReadRootData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/';
-};
-
-export type DefaultReadRootResponses = {
-    /**
-     * Successful Response
-     */
-    200: unknown;
-};
-
-export type HealthcheckHealthCheckData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/health';
-};
-
-export type HealthcheckHealthCheckResponses = {
-    /**
-     * Return HTTP Status Code 200 (OK)
-     */
-    200: HealthCheck;
-};
-
-export type HealthcheckHealthCheckResponse = HealthcheckHealthCheckResponses[keyof HealthcheckHealthCheckResponses];

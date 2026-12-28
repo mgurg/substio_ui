@@ -246,8 +246,11 @@ export function groupByDay(events: ActivityEvent[]): { day: string; events: Acti
     return groups
 }
 
-/** The key is a credential: never send it to analytics or error reporting. */
+/** The key of /asystent and the token of /manage are credentials: never send them to analytics or error reporting. */
 export function maskActivityKey(url: string): string {
     // Every segment after the prefix is taken for a key (also a mistyped one), except the wizard /asystent/start.
-    return url.replace(/\/(asystent|agent-activity)\/(?!start(?:[/?#]|$))[^/?#]+/g, "/$1/[klucz]")
+    return url
+        .replace(/\/(asystent|agent-activity)\/(?!start(?:[/?#]|$))[^/?#]+/g, "/$1/[klucz]")
+        .replace(/\/manage\/([^/?#]+)\/[^/?#]+/g, "/manage/$1/[token]")
+        .replace(/(\/manage-[^/?#]+\?token=)[^&#]+/g, "$1[token]")
 }

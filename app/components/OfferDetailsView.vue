@@ -38,15 +38,6 @@
       </div>
 
       <slot name="after-content" />
-
-      <UButton
-          icon="i-lucide-rocket"
-          class="mt-6"
-          :loading="isGenerating"
-          @click="$emit('generate')"
-      >
-        Generuj
-      </UButton>
     </div>
   </div>
 </template>
@@ -55,9 +46,6 @@
 defineProps({
   offer: Object,
   status: String,
-  isLoading: Boolean,
-  isGenerating: Boolean
+  isLoading: Boolean
 })
-
-defineEmits(['generate'])
 </script>

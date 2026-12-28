@@ -80,6 +80,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import {offerUpdateOffer} from "~/client";
+import {adminApi} from "~/utils/adminApi"
 
 const props = defineProps<{
   offer: any
@@ -88,6 +89,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   offerUpdated: []
 }>()
+
+const toast = useToast()
 
 const statusColor = computed(() => {
   switch (props.offer.status) {
@@ -104,6 +107,8 @@ function truncate(text: string, length: number) {
 const rejectOffer = async (uuid: string) => {
   try {
     await offerUpdateOffer({
+      throwOnError: true, // the client returns errors by default, and the form would report success
+      ...adminApi,
       path: {offer_uuid: uuid},
       body: {status: 'rejected'}
     })
@@ -112,6 +117,7 @@ const rejectOffer = async (uuid: string) => {
     emit('offerUpdated')
   } catch (error) {
     console.error('Error rejecting offer:', error)
+    toast.add({title: 'Błąd', description: 'Nie udało się odrzucić oferty', color: 'error'})
   }
 }
 </script>

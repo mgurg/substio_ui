@@ -72,6 +72,8 @@ export default defineNuxtConfig({
         lbApiUrl: 'https://ai.subaro.pl',
         // Shared with LB (LB_PROXY_SECRET, NUXT_LB_PROXY_SECRET here): with it LB limits key requests per visitor
         lbProxySecret: '',
+        // Admin key of the offers API (APP_ADMIN_KEY in substio_app), used by /api/admin: NUXT_ADMIN_API_KEY
+        adminApiKey: '',
 
         // Public keys that are exposed to the client
         public: {
@@ -123,7 +125,7 @@ export default defineNuxtConfig({
     sitemap: {
         experimentalCompression: true,
         // /asystent (the description) is listed; the wizard and the activity pages (/asystent/<key>) are not.
-        exclude: ['/dev/**', '/raw/**', '/asystent/start'],
+        exclude: ['/dev/**', '/raw/**', '/manage/**', '/asystent/start'],
     },
     nitro: {
         publicAssets: [

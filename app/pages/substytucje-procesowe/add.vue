@@ -63,7 +63,10 @@
               <UIcon name="i-lucide-check-circle" class="text-green-600 mr-3" size="20"/>
               <div>
                 <h3 class="font-semibold text-green-800">Oferta została dodana pomyślnie!</h3>
-                <p class="text-green-700 text-sm mt-1">Link do zarządzania ofertą został wysłany na Twój adres e-mail ({{ formData.email }}). Możesz tam monitorować status swojej oferty lub ją anulować.</p>
+                <p class="text-green-700 text-sm mt-1">
+                  <template v-if="emailSent">Link do zarządzania ofertą został wysłany na Twój adres e-mail ({{ formData.email }}). Możesz tam sprawdzić status swojej oferty lub ją wycofać.</template>
+                  <template v-else>Oferta jest widoczna, ale nie udało się wysłać e-maila z linkiem do zarządzania. Aby ją zmienić lub wycofać, napisz na info@subaro.pl.</template>
+                </p>
               </div>
             </div>
             <div class="mt-3 flex gap-2">
@@ -169,7 +172,7 @@ const validationSchema = computed(() => {
 // ====================
 const isSubmitting = ref(false)
 const showSuccessMessage = ref(false)
-const createdOffer = ref<{uuid: string} | null>(null)
+const emailSent = ref(false)
 
 // Form data with proper initial values
 const formData = ref(createRawOfferFormData())
@@ -235,11 +238,11 @@ const handleSubmit = async (event) => {
       source: 'user'
     })
     const {data} = await offerCreateOffer({
+      throwOnError: true, // the client returns errors by default, and the form would report success
       body: createData
     })
 
-    // @ts-ignore
-    createdOffer.value = data
+    emailSent.value = data?.email_sent === true
     showSuccessMessage.value = true
 
     toast.add({
