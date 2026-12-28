@@ -28,7 +28,7 @@
     "nuxt": "^4.7.1",
     "nuxt-mapbox": "1.6.4",
     "nuxt-umami": "^3.2.1",
-    "rolldown": "~1.4.0",
+    "rolldown": "^1.6.0",
     "typescript": "~6.0.3",
     "vue": "^3.5.48",
     "vue-router": "^5.7.7",
