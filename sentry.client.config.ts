@@ -1,7 +1,8 @@
 import * as Sentry from "@sentry/nuxt";
+import { isPublicSite } from "./app/utils/sentryFilter";
 import { isPrivatePage, maskSecrets } from "./app/utils/sentryPrivacy";
 
-if (process.env.NODE_ENV === "production") {
+if (process.env.NODE_ENV === "production" && isPublicSite(window.location.hostname)) {
     Sentry.init({
         // If set up, you can use your runtime config here
         // dsn: useRuntimeConfig().public.sentry.dsn,

@@ -1,5 +1,5 @@
 import * as Sentry from "@sentry/nuxt";
-import { isClientError } from "./app/utils/sentryFilter";
+import { IGNORED_SPANS, isClientError } from "./app/utils/sentryFilter";
 import { maskSecrets } from "./app/utils/sentryPrivacy";
 
 // Report only where SENTRY_ENVIRONMENT is set (Coolify). A local production build
@@ -22,6 +22,7 @@ if (environment) {
         // We recommend adjusting this value in production, or using tracesSampler
         // for finer control
         tracesSampleRate: 1.0,
+        ignoreSpans: IGNORED_SPANS,
 
         // Enable logs to be sent to Sentry
         enableLogs: true,
