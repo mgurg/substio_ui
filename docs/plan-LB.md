@@ -37,11 +37,13 @@ Proxy w substio_ui przekazuje IP odwiedzającego w `X-Forwarded-For`.
   `CF-Connecting-IP`, a od substio_ui przyjmować IP odwiedzającego tylko z nagłówkiem
   podpisanym wspólnym sekretem.
 
-## 3. Przed szerszym udostępnieniem: weryfikacja e-maila
+## 3. ~~Przed szerszym udostępnieniem: weryfikacja e-maila~~ — zastąpione losowym kluczem (2026-12-28)
 
-Ten sam e-mail daje zawsze ten sam klucz, bez weryfikacji. Kto zna cudzy adres, zobaczy historię
-wywołań tej osoby (`/asystent/<klucz>`) — świadomie zaakceptowane na start. Docelowo klucz albo
-link do aktywności wysyłany mailem (Resend), dopiero potem pokazywany.
+Ten sam e-mail dawał zawsze ten sam klucz, więc kto znał cudzy adres, widział historię tej osoby.
+Teraz każde wydanie daje nowy, losowy klucz z pustą historią, a historię otwiera osobny kod
+(`/asystent/<lbv1_…>`), pokazany raz w kreatorze i wysłany mailem przez LB (Resend). E-mail nadal nie
+jest weryfikowany, ale znajomość adresu niczego nie daje, a niedostarczony mail niczego nie blokuje.
+Wdrażać razem z wersją LB, która zwraca `activity_key`.
 
 ## 4. Opcjonalnie
 

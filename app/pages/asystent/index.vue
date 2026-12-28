@@ -132,6 +132,6 @@ const privacyLinks = [
 const activityFeatures = [
   { title: 'Liczba sprawdzonych cytatów i wychwyconych błędów', icon: 'i-lucide-list-checks' },
   { title: 'Każde zapytanie z godziną i wynikiem', icon: 'i-lucide-clock' },
-  { title: 'Tylko Twoje wywołania — strona działa na Twoim kluczu', icon: 'i-lucide-key-round' },
+  { title: 'Tylko Twoje wywołania — strona otwiera się z osobnego linku, nie z klucza', icon: 'i-lucide-key-round' },
 ]
 </script>

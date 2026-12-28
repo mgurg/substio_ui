@@ -18,7 +18,11 @@
     <div v-else-if="error && !events.length" class="text-center py-20">
       <UIcon name="i-lucide-key-round" class="text-gray-400 text-5xl mb-4" />
       <h2 class="text-xl font-semibold mb-2">Nie rozpoznajemy tego linku</h2>
-      <p class="text-gray-500">Sprawdź, czy skopiowałeś cały adres razem z kluczem.</p>
+      <p class="text-gray-500">
+        Otwórz link z naszego maila albo sprawdź, czy adres jest skopiowany w całości.
+        Nie masz już linku? Napisz na <ULink to="mailto:info@subaro.pl" class="underline">info@subaro.pl</ULink>
+        z adresu podanego przy pobraniu klucza.
+      </p>
     </div>
 
     <template v-else>
@@ -92,7 +96,7 @@ useHead({
   title: 'Co robił Twój asystent',
   meta: [
     { name: 'robots', content: 'noindex, nofollow' },
-    // The key in the URL is a credential: never send it in a Referer.
+    // The code in the URL is a credential: never send it in a Referer.
     { name: 'referrer', content: 'no-referrer' },
   ],
 })
