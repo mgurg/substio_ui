@@ -57,13 +57,13 @@
           <!-- Success Message -->
           <div
               v-if="showSuccessMessage"
-              class="bg-green-50 border border-green-200 rounded-lg p-4 mt-6"
+              class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 mt-6"
           >
             <div class="flex items-center">
-              <UIcon name="i-lucide-check-circle" class="text-green-600 mr-3" size="20"/>
+              <UIcon name="i-lucide-check-circle" class="text-green-600 dark:text-green-400 mr-3" size="20"/>
               <div>
-                <h3 class="font-semibold text-green-800">Oferta została dodana pomyślnie!</h3>
-                <p class="text-green-700 text-sm mt-1">
+                <h3 class="font-semibold text-green-800 dark:text-green-100">Oferta została dodana pomyślnie!</h3>
+                <p class="text-green-700 dark:text-green-200 text-sm mt-1">
                   <template v-if="emailSent">Link do zarządzania ofertą został wysłany na Twój adres e-mail ({{ formData.email }}). Możesz tam sprawdzić status swojej oferty lub ją wycofać.</template>
                   <template v-else>Oferta jest widoczna, ale nie udało się wysłać e-maila z linkiem do zarządzania. Aby ją zmienić lub wycofać, napisz na info@subaro.pl.</template>
                 </p>
@@ -72,7 +72,7 @@
             <div class="mt-3 flex gap-2">
               <UButton
                   size="sm"
-                  color="green"
+                  color="success"
                   variant="outline"
                   icon="i-lucide-plus"
                   @click="resetForm"
@@ -81,7 +81,7 @@
               </UButton>
               <UButton
                   size="sm"
-                  color="green"
+                  color="success"
                   variant="outline"
                   to="/substytucje-procesowe"
                   icon="i-lucide-list"

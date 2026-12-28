@@ -34,12 +34,12 @@
     <!-- No Results -->
     <div v-if="!isLoadingOffers && hasLoaded && offers.length === 0" class="text-center py-8">
       <UIcon name="i-lucide-search-x" class="h-12 w-12 mx-auto mb-4 text-gray-400"/>
-      <p class="text-gray-600">Nie znaleziono ofert spełniających kryteria wyszukiwania.</p>
+      <p class="text-muted">Nie znaleziono ofert spełniających kryteria wyszukiwania.</p>
     </div>
 
     <div
         v-else-if="!isLoadingOffers && hasLoaded && offers.length >= count && count > 0"
-        class="text-center text-sm text-gray-500 mt-6 mb-10 pb-10"
+        class="text-center text-sm text-muted mt-6 mb-10 pb-10"
     >
       To wszystko — więcej ofert nie ma.
     </div>

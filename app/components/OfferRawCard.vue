@@ -18,12 +18,12 @@
 
       <!-- right section: badges -->
       <div class="flex items-center gap-2">
-        <UBadge :color="statusColor" size="lg">{{ offer.status }}</UBadge>
+        <UBadge :color="statusColor" variant="subtle" size="lg">{{ offer.status }}</UBadge>
       </div>
     </div>
 
     <!-- Description / Raw text -->
-    <p class="text-md text-gray-800 py-3">
+    <p class="text-md text-default py-3">
       {{ offer.description || truncate(offer.raw_data, 250) }}
     </p>
 
@@ -71,7 +71,7 @@
     </div>
 
     <!-- Metadata -->
-    <div class="text-md text-gray-500 mt-3">
+    <div class="text-md text-muted mt-3">
       Dodano: {{ new Date(offer.added_at).toLocaleString() }} · Źródło: {{ offer.source }}
     </div>
   </UCard>
@@ -96,6 +96,9 @@ const statusColor = computed(() => {
   switch (props.offer.status) {
     case 'new': return 'info'
     case 'accepted': return 'success'
+    case 'active': return 'primary'
+    case 'rejected': return 'error'
+    case 'spam': return 'warning'
     default: return 'neutral'
   }
 })

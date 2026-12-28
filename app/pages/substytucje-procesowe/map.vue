@@ -7,7 +7,7 @@
           Mapa zleceń prawniczych
         </h1>
         <div class="max-w-3xl mx-auto">
-          <p class="text-sm md:text-base text-gray-600 inline leading-relaxed">
+          <p class="text-sm md:text-base text-muted inline leading-relaxed">
             Mapa zleceń prawniczych to intuicyjna platforma prezentująca aktualne oferty substytucji procesowych z całej
             Polski. Przeglądaj dostępne zlecenia na interaktywnej mapie i szybko znajdź sprawy, które odpowiadają Twojej
             specjalizacji.

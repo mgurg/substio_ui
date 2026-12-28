@@ -81,19 +81,19 @@
           <!-- Success Message -->
           <div
               v-if="showSuccessMessage"
-              class="bg-green-50 border border-green-200 rounded-lg p-4 mt-6"
+              class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 mt-6"
           >
             <div class="flex items-center">
-              <UIcon name="i-lucide-check-circle" class="text-green-600 mr-3" size="20"/>
+              <UIcon name="i-lucide-check-circle" class="text-green-600 dark:text-green-400 mr-3" size="20"/>
               <div>
-                <h3 class="font-semibold text-green-800">Oferta została dodana pomyślnie!</h3>
-                <p class="text-green-700 text-sm mt-1">Jest już aktywna. Możesz ją edytować lub odrzucić na liście (status „Aktywne”). Żaden e-mail nie został wysłany.</p>
+                <h3 class="font-semibold text-green-800 dark:text-green-100">Oferta została dodana pomyślnie!</h3>
+                <p class="text-green-700 dark:text-green-200 text-sm mt-1">Jest już aktywna. Możesz ją edytować lub odrzucić na liście (status „Aktywne”). Żaden e-mail nie został wysłany.</p>
               </div>
             </div>
             <div class="mt-3 flex gap-2">
               <UButton
                   size="sm"
-                  color="green"
+                  color="success"
                   variant="outline"
                   icon="i-lucide-plus"
                   @click="resetForm"
@@ -102,7 +102,7 @@
               </UButton>
               <UButton
                   size="sm"
-                  color="green"
+                  color="success"
                   variant="outline"
                   to="/raw?status=active"
                   icon="i-lucide-list"
