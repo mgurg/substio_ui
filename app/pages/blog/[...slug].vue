@@ -15,7 +15,7 @@ usePageSeo({
   title: post.value.title,
   description: post.value.description,
   type: 'article',
-  schema: articleSchema(useRuntimeConfig().public.baseDomain, post.value),
+  schema: articleSchema(useSiteUrl(), post.value),
 })
 </script>
 

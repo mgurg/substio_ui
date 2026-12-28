@@ -85,7 +85,7 @@ const features = substytucjeFeatures
 usePageSeo({
   title: 'Substytucje procesowe – publikuj i przeglądaj ogłoszenia',
   description: DEFAULT_DESCRIPTION,
-  schema: siteSchema(useRuntimeConfig().public.baseDomain),
+  schema: siteSchema(useSiteUrl()),
 })
 
 const links = [

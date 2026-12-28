@@ -7,6 +7,12 @@ const CONTACT_EMAIL = 'info@subaro.pl'
 /** Pages not for search engines; the address of some of them is a credential, so it must not be repeated in the page. */
 const PRIVATE_PAGES = [/^\/manage(\/|$)/, /^\/raw(\/|$)/, /^\/dev(\/|$)/, /^\/asystent\/.+/]
 
+/** Address of the site from NUXT_PUBLIC_DOMAIN, which may come without a scheme (`subaro.pl`). */
+export function siteUrl(domain: string): string {
+    const value = domain.trim()
+    return /^https?:\/\//i.test(value) ? value : `https://${value || 'subaro.pl'}`
+}
+
 /** `https://subaro.pl/blog` for a public page, whatever the query or trailing slash; null for a private one. */
 export function canonicalUrl(baseUrl: string, path: string): string | null {
     if (PRIVATE_PAGES.some((page) => page.test(path))) return null

@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { articleSchema, canonicalUrl, jsonLd } from '../../app/utils/seo'
+import { articleSchema, canonicalUrl, jsonLd, siteUrl } from '../../app/utils/seo'
 
 const BASE = 'https://subaro.pl'
+
+describe('siteUrl', () => {
+    it.each([['subaro.pl', 'https://subaro.pl'], [' subaro.pl ', 'https://subaro.pl'], [BASE, BASE], ['http://localhost:3000', 'http://localhost:3000'], ['', BASE]])('of "%s"', (domain, url) => {
+        expect(siteUrl(domain)).toBe(url)
+        expect(canonicalUrl(siteUrl(domain), '/blog')).toBe(`${url}/blog`)
+    })
+})
 
 describe('canonicalUrl', () => {
     it.each([['/', 'https://subaro.pl/'], ['/blog/', 'https://subaro.pl/blog'], ['/asystent', 'https://subaro.pl/asystent']])('of %s', (path, url) => {

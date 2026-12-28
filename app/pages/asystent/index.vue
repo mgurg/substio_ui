@@ -116,7 +116,7 @@ const DESCRIPTION = 'Bezpłatny konektor MCP: Twój asystent AI sprawdza przepis
 usePageSeo({
   title: 'subaro MCP — baza polskiego prawa dla Claude i ChatGPT',
   description: DESCRIPTION,
-  schema: assistantSchema(useRuntimeConfig().public.baseDomain, DESCRIPTION),
+  schema: assistantSchema(useSiteUrl(), DESCRIPTION),
 })
 
 const startLinks = [
