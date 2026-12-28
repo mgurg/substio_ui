@@ -43,7 +43,7 @@ export const assistantFeatures = [
 export const assistantSteps = [
     {
         title: '1. Podaj e-mail',
-        description: 'Od razu dostaniesz osobisty adres konektora i link do historii. Link wyślemy też mailem.',
+        description: 'Od razu dostaniesz osobisty adres konektora. Link do historii wyślemy mailem.',
         icon: 'i-lucide-mail',
     },
     {
@@ -89,8 +89,8 @@ export const assistantPrivacy = [
         icon: 'i-lucide-eye',
     },
     {
-        title: 'E-mail tylko do kontaktu',
-        description: 'Zapisujemy go, żeby móc napisać w sprawie usługi. Bez reklam i bez przekazywania dalej.',
+        title: 'E-mail bez reklam',
+        description: 'Wysyłamy na niego link do historii i piszemy tylko w sprawie usługi. Wiadomości dostarcza zewnętrzny operator poczty.',
         icon: 'i-lucide-mail-check',
     },
 ]

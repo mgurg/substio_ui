@@ -301,7 +301,7 @@ definePageMeta({
   title: 'Dodaj ofertę'
 })
 
-useSeoMeta({
+usePageSeo({
   title: 'Dodaj ogłoszenie – substytucje + post na Facebooka',
   description: 'Opublikuj ogłoszenie o substytucji procesowej i automatycznie wygeneruj post na Facebooka. Szybko, skutecznie, bez formalności.'
 })

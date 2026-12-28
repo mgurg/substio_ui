@@ -16,7 +16,7 @@ Poniżej przedstawiam **najskuteczniejsze metody**, z których korzystają prawn
 ## 1. Dedykowane portale do substytucji procesowej
 
 Najwygodniejszym i coraz popularniejszym rozwiązaniem są **portale przeznaczone wyłącznie do [ogłoszeń zastępstw
-procesowych**.
+procesowych](/substytucje-procesowe)**.
 
 ### Zalety
 

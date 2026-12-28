@@ -1,0 +1,28 @@
+# Subaro
+
+> Polski serwis dla prawników: bezpłatna tablica ogłoszeń o substytucjach (zastępstwach) procesowych oraz subaro MCP, bezpłatny serwer MCP z bazą polskiego prawa dla Claude, ChatGPT i innych asystentów AI.
+
+## subaro MCP (Polish law MCP server)
+
+- Remote MCP server that lets an AI assistant check Polish legislation (Dziennik Ustaw) and case law instead of answering from memory: verify citations, search provisions, read the text of an act, find judgments.
+- Źródła: Dziennik Ustaw (otwarte zbiory danych i API ELI Sejmu RP), orzeczenia z SAOS, orzeczenia KIO publikowane przez Urząd Zamówień Publicznych.
+- Adres serwera: `https://ai.subaro.pl/mcp/`. Wymaga osobistego klucza, który użytkownik bezpłatnie generuje w kreatorze, podając e-mail.
+- To narzędzie do researchu, nie porada prawna. Baza nie jest oficjalnym źródłem prawa.
+
+- [Opis, źródła danych, prywatność i najczęstsze pytania](https://subaro.pl/asystent)
+- [Kreator podłączenia w Claude i ChatGPT](https://subaro.pl/asystent/start)
+
+## Substytucje procesowe
+
+- Ogłoszenia z całej Polski dla adwokatów, radców prawnych i aplikantów. Przeglądanie i dodawanie jest bezpłatne i nie wymaga konta.
+
+- [Aktualne ogłoszenia](https://subaro.pl/substytucje-procesowe)
+- [Mapa zleceń](https://subaro.pl/substytucje-procesowe/map)
+- [Dodaj ogłoszenie](https://subaro.pl/substytucje-procesowe/add)
+- [Blog o zastępstwach procesowych](https://subaro.pl/blog)
+
+## Informacje
+
+- [Regulamin (PDF)](https://subaro.pl/regulamin)
+- [Polityka prywatności (PDF)](https://subaro.pl/polityka-prywatnosci)
+- Kontakt: info@subaro.pl

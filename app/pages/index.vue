@@ -10,7 +10,7 @@
       <a href="/substytucje-procesowe/map" class="hidden lg:block">
         <img
             src="~/assets/map.png"
-            alt="Illustration"
+            alt="Mapa Polski z ogłoszeniami o substytucjach procesowych"
             class="w-full rounded-lg"
         ></a>
 
@@ -77,9 +77,16 @@
 
 <script setup lang="ts">
 import {offerListOffers} from "@/client/index.ts";
+import {DEFAULT_DESCRIPTION, siteSchema} from '~/utils/seo'
 import {substytucjeFeatures} from "@/constants/substytucjeFeatures";
 
 const features = substytucjeFeatures
+
+usePageSeo({
+  title: 'Substytucje procesowe – publikuj i przeglądaj ogłoszenia',
+  description: DEFAULT_DESCRIPTION,
+  schema: siteSchema(useRuntimeConfig().public.baseDomain),
+})
 
 const links = [
   {

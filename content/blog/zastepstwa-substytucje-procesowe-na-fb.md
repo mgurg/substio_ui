@@ -1,7 +1,7 @@
 ---
 title: "Zastępstwa procesowe na Facebooku"
 date: "2025-12-16"
-description: "Zastępstwa procesowe na Facebooku"
+description: "Dlaczego grupy na Facebooku słabo sprawdzają się przy szukaniu zastępstwa procesowego: powielone ogłoszenia, brak filtrów i losowe zasięgi."
 summary: "Oferty substytucji procesowych – co jest nie tak?"
 slug: "zastepstwa-substytucje-procesowe-na-fb"
 ---

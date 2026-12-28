@@ -92,6 +92,7 @@ const ui = {
     <UTabs
         :items="items"
         orientation="horizontal"
+        :unmount-on-hide="false"
         :ui="ui"
     >
       <template #content="{ item }">
