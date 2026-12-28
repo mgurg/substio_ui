@@ -25,6 +25,17 @@
       </div>
     </UCard>
 
+    <UAlert
+        v-if="loadError"
+        class="mt-4"
+        color="error"
+        variant="subtle"
+        icon="i-lucide-circle-alert"
+        title="Błąd"
+        :description="loadError"
+        :actions="[{label: 'Spróbuj ponownie', onClick: () => fetchOffers()}]"
+    />
+
     <div ref="scrollArea" class="mt-4 flex-1 p-2">
       <div v-if="isLoading && offers.length === 0">
         <USkeleton v-for="i in limit" :key="i" class="h-24 mt-5 rounded-md"/>
@@ -70,6 +81,7 @@ import {computed, ref, watch, onActivated, onMounted} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 import {offerListRawOffers} from "@/client"
 import {adminApi} from "@/utils/adminApi"
+import {apiErrorText} from "@/utils/apiError"
 import type {OfferStatus, RawOfferIndexResponse} from '@/client/types.gen.ts'
 import {useIntersectionObserver} from '@vueuse/core'
 
@@ -81,10 +93,15 @@ const count = ref<number>(0)
 const limit = ref<number>(10)
 const isLoading = ref<boolean>(false)
 const hasLoaded = ref<boolean>(false)
+const loadError = ref('')
+// A changed filter overtakes the request in progress; the late answer is dropped.
+let lastRequest = 0
 const scrollArea = ref<HTMLElement | null>(null)
 const sentinel = ref<HTMLElement | null>(null)
 
-const selectedStatus = ref<OfferStatus | null>((route.query.status as OfferStatus) ?? 'new')
+// No status in the address means the new offers, so all of them need a value of their own.
+const statusFromQuery = (status: unknown) => (status === 'all' ? null : ((status as OfferStatus) ?? 'new'))
+const selectedStatus = ref<OfferStatus | null>(statusFromQuery(route.query.status))
 
 const statusOptions = [
   {label: 'Wszystkie', value: null},
@@ -133,7 +150,7 @@ const stopObserverIfDone = () => {
 }
 
 const fetchOffers = async (options: { reset?: boolean } = {}): Promise<void> => {
-  if (isLoading.value) {
+  if (isLoading.value && !options.reset) {
     return
   }
   if (options.reset) {
@@ -147,33 +164,41 @@ const fetchOffers = async (options: { reset?: boolean } = {}): Promise<void> => 
   isLoading.value = true
   const offset = offers.value.length
 
-  const response = await offerListRawOffers({
-    ...adminApi,
-    query: {
-      offset,
-      limit: limit.value,
-      status: selectedStatus.value || undefined
-    },
-  })
+  const request = ++lastRequest
+  loadError.value = ''
 
-  if (response.data) {
-    offers.value = [...offers.value, ...response.data.data]
-    count.value = response.data.count
+  try {
+    const {data} = await offerListRawOffers({
+      ...adminApi,
+      throwOnError: true,
+      query: {
+        offset,
+        limit: limit.value,
+        status: selectedStatus.value || undefined
+      },
+    })
+    if (request !== lastRequest) return
+    offers.value = [...offers.value, ...data.data]
+    count.value = data.count
     hasLoaded.value = true
+  } catch (error) {
+    if (request !== lastRequest) return
+    loadError.value = apiErrorText(error, 'Nie udało się pobrać ofert')
+  } finally {
+    if (request === lastRequest) isLoading.value = false
   }
-
-  isLoading.value = false
   stopObserverIfDone()
 }
 
 const handleFilterChange = () => {
-  router.replace({query: {...route.query, status: selectedStatus.value ?? undefined}})
+  router.replace({query: {...route.query, status: selectedStatus.value ?? 'all'}})
   fetchOffers({reset: true})
 }
 
 watch(() => route.query.status, (newStatus) => {
-  if (newStatus !== selectedStatus.value) {
-    selectedStatus.value = (newStatus as OfferStatus) ?? 'new'
+  const status = statusFromQuery(newStatus)
+  if (status !== selectedStatus.value) {
+    selectedStatus.value = status
     fetchOffers({reset: true})
   }
 })

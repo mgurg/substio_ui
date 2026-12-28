@@ -13,7 +13,7 @@ const ACTIVITY_KEY = /^lbv1_[0-9a-f]{64}$/i
  * LB_PROXY_SECRET in LB); without the secret every visitor shares this server's limit.
  * The address is neither stored nor logged here; LB keeps it (table `users` of its call log) to contact the user.
  */
-export default defineHandler(async (event): Promise<{ key: string; activityKey: string }> => {
+export default defineHandler(async (event): Promise<{ key: string; activityKey: string | null }> => {
     const body = await readBody<{ email?: unknown }>(event)
     const email = typeof body?.email === 'string' ? body.email.trim() : ''
     if (!email || email.length > 254) {
@@ -48,8 +48,10 @@ export default defineHandler(async (event): Promise<{ key: string; activityKey: 
     if (typeof data.key !== 'string' || !KEY.test(data.key)) {
         throw createError({ status: 502, message: 'LB zwrócił nieoczekiwaną odpowiedź' })
     }
-    if (typeof data.activity_key !== 'string' || !ACTIVITY_KEY.test(data.activity_key)) {
+    // null: LB keeps no call log, so there is no history to open; the key works all the same.
+    const activityKey = data.activity_key ?? null
+    if (activityKey !== null && (typeof activityKey !== 'string' || !ACTIVITY_KEY.test(activityKey))) {
         throw createError({ status: 502, message: 'LB zwrócił nieoczekiwaną odpowiedź' })
     }
-    return { key: data.key, activityKey: data.activity_key }
+    return { key: data.key, activityKey }
 })

@@ -118,15 +118,17 @@ const handleCancel = async () => {
   if (!confirm('Czy na pewno chcesz wycofać tę ofertę?')) return
 
   isCancelling.value = true
-  const { error } = await offerCancelManagedOffer(access)
-  isCancelling.value = false
-  if (error) {
+  try {
+    await offerCancelManagedOffer({ ...access, throwOnError: true })
+  } catch {
     toast.add({
       title: 'Błąd',
       description: 'Nie udało się wycofać oferty. Spróbuj ponownie albo napisz na info@subaro.pl.',
       color: 'error'
     })
     return
+  } finally {
+    isCancelling.value = false
   }
   toast.add({
     title: 'Sukces',

@@ -144,6 +144,7 @@ import {useLegalRoles} from "@/composables/useLegalRoles"
 import {createRawOfferFormData, useRawOfferForm} from "@/composables/useRawOfferForm"
 import {buildCreatePayload} from "@/utils/offerForm"
 import {adminApi} from "@/utils/adminApi"
+import {apiErrorText} from "@/utils/apiError"
 import RawOfferFormFields from "@/components/RawOfferFormFields.vue"
 
 // ====================
@@ -292,7 +293,7 @@ const handleSubmit = async (event) => {
     console.error('Form submission error:', error)
     toast.add({
       title: 'Błąd',
-      description: error.response?.data?.detail || 'Błąd podczas dodawania oferty',
+      description: apiErrorText(error, 'Błąd podczas dodawania oferty'),
       color: 'error'
     })
   } finally {

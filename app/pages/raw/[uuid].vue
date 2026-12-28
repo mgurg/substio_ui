@@ -1,6 +1,8 @@
 <template>
   <UContainer>
-    <div :class="['grid grid-cols-1 gap-6', offer?.raw_data ? 'md:grid-cols-2' : '']">
+    <!-- Without the offer the form would be empty, and saving it would overwrite the offer. -->
+    <UAlert v-if="loadError" color="error" variant="subtle" icon="i-lucide-circle-alert" title="Błąd" :description="loadError"/>
+    <div v-else :class="['grid grid-cols-1 gap-6', offer?.raw_data ? 'md:grid-cols-2' : '']">
       <!-- Left: Offer Details -->
       <div>
         <OfferDetailsView
@@ -78,6 +80,7 @@ import RawOfferFormFields from "@/components/RawOfferFormFields.vue"
 import RawOfferStatusPicker from "@/components/RawOfferStatusPicker.vue"
 import {buildUpdatePayload, mapCityOption, mapFacilityOption} from "@/utils/offerForm"
 import {adminApi} from "@/utils/adminApi"
+import {apiErrorText} from "@/utils/apiError"
 import {
   offerGetRawOffer,
   offerGetSimilarOffersByUser,
@@ -136,6 +139,7 @@ const validationSchema = computed(() => {
 // REACTIVE STATE
 // ====================
 const offer = ref(null)
+const loadError = ref('')
 const isLoading = ref(false)
 const isLoadingSimilar = ref(false)
 const similarOffers = ref([])
@@ -233,9 +237,11 @@ const resetForm = () => {
 // ====================
 const fetchOffer = async () => {
   isLoading.value = true
+  loadError.value = ''
   try {
     const response = await offerGetRawOffer({
       ...adminApi,
+      throwOnError: true,
       path: {offer_uuid: uuid}
     })
 
@@ -245,11 +251,7 @@ const fetchOffer = async () => {
     }
   } catch (error) {
     console.error('Error fetching offer:', error)
-    toast.add({
-      title: 'Błąd',
-      description: 'Nie udało się pobrać danych oferty',
-      color: 'error'
-    })
+    loadError.value = apiErrorText(error, 'Nie udało się pobrać danych oferty')
   } finally {
     isLoading.value = false
   }
@@ -261,6 +263,7 @@ const fetchSimilarOffers = async () => {
   try {
     const response = await offerGetSimilarOffersByUser({
       ...adminApi,
+      throwOnError: true,
       path: {offer_uuid: uuid}
     })
 
@@ -307,17 +310,17 @@ const handleSubmit = async (event) => {
       description: 'Oferta została zaktualizowana pomyślnie',
       color: 'success'
     })
+    await fetchOffer()
   } catch (error) {
     console.error('Form submission error:', error)
     toast.add({
       title: 'Błąd',
-      description: 'Błąd podczas aktualizacji oferty',
+      description: apiErrorText(error, 'Błąd podczas aktualizacji oferty'),
       color: 'error'
     })
   } finally {
     isSubmitting.value = false
   }
-  await fetchOffer()
 }
 
 const handleFormError = (event) => {

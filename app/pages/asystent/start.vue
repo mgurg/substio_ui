@@ -44,7 +44,7 @@
       <!-- 2. Adres konektora -->
       <UCard class="mb-6">
         <template #header>
-          <h2 class="font-semibold">2. Skopiuj adres konektora i link do historii</h2>
+          <h2 class="font-semibold">{{ activityKey ? '2. Skopiuj adres konektora i link do historii' : '2. Skopiuj adres konektora' }}</h2>
         </template>
         <p class="text-sm font-medium mb-1">Adres konektora</p>
         <!-- The address carries the key: masked in session replays. -->
@@ -62,6 +62,7 @@
           title="Adres zawiera Twój klucz"
           description="Nie udostępniaj go innym: kto go zna, może korzystać z usługi w Twoim imieniu. Zapisz go: nie pokażemy go ponownie."
         />
+        <template v-if="activityKey">
         <p class="text-sm font-medium mt-6 mb-1">Link do historii</p>
         <div class="flex gap-3" data-sentry-mask>
           <UInput :model-value="historyUrl" readonly class="flex-1 font-mono" @focus="selectAll" />
@@ -73,6 +74,7 @@
           Pod tym linkiem zobaczysz, co sprawdzał Twój asystent. Zapisz go i nie udostępniaj: otwiera historię bez logowania.
           Wysyłamy go też na Twój e-mail, ale nie musisz na niego czekać.
         </p>
+        </template>
       </UCard>
 
       <!-- 3. Wybór asystenta -->
@@ -251,9 +253,10 @@ async function fetchActivity(): Promise<ActivityPage> {
 async function generate() {
   requesting.value = true
   requestError.value = null
-  resetSetup()
   try {
-    const response = await $fetch<{ key: string; activityKey: string }>('/api/user-key', { method: 'POST', body: { email: email.value } })
+    const response = await $fetch<{ key: string; activityKey: string | null }>('/api/user-key', { method: 'POST', body: { email: email.value } })
+    // Only now: a key is shown once, so a failed request must not take the previous one away.
+    resetSetup()
     key.value = response.key
     activityKey.value = response.activityKey
   } catch (error: unknown) {
@@ -312,6 +315,7 @@ async function choose(id: Assistant) {
 
 async function tryIt() {
   window.open(tryUrl(assistant.value!), '_blank', 'noopener')
+  if (!activityKey.value) return // LB keeps no history: there is nothing to watch
   const started = startWatching()
   let baseline: string | null | undefined
   try {
