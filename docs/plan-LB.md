@@ -41,7 +41,7 @@ Proxy w substio_ui przekazuje IP odwiedzającego w `X-Forwarded-For`.
 
 Ten sam e-mail dawał zawsze ten sam klucz, więc kto znał cudzy adres, widział historię tej osoby.
 Teraz każde wydanie daje nowy, losowy klucz z pustą historią, a historię otwiera osobny kod
-(`/asystent/<lbv1_…>`), pokazany raz w kreatorze i wysłany mailem przez LB (Resend). E-mail nadal nie
+(`/asystent/<lbv1_…>`), wysłany mailem przez LB (Resend); kreator go nie pokazuje, ale otwiera historię po pierwszym użyciu. E-mail nadal nie
 jest weryfikowany, ale znajomość adresu niczego nie daje, a niedostarczony mail niczego nie blokuje.
 Wdrażać razem z wersją LB, która zwraca `activity_key`.
 

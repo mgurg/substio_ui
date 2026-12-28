@@ -44,9 +44,8 @@
       <!-- 2. Adres konektora -->
       <UCard class="mb-6">
         <template #header>
-          <h2 class="font-semibold">{{ activityKey ? '2. Skopiuj adres konektora i link do historii' : '2. Skopiuj adres konektora' }}</h2>
+          <h2 class="font-semibold">2. Skopiuj adres konektora</h2>
         </template>
-        <p class="text-sm font-medium mb-1">Adres konektora</p>
         <!-- The address carries the key: masked in session replays. -->
         <div class="flex gap-3" data-sentry-mask>
           <UInput :model-value="url" readonly class="flex-1 font-mono" @focus="selectAll" @copy="urlCopied = true" />
@@ -62,19 +61,9 @@
           title="Adres zawiera Twój klucz"
           description="Nie udostępniaj go innym: kto go zna, może korzystać z usługi w Twoim imieniu. Zapisz go: nie pokażemy go ponownie."
         />
-        <template v-if="activityKey">
-        <p class="text-sm font-medium mt-6 mb-1">Link do historii</p>
-        <div class="flex gap-3" data-sentry-mask>
-          <UInput :model-value="historyUrl" readonly class="flex-1 font-mono" @focus="selectAll" />
-          <UButton variant="outline" :icon="copied === 'history' ? 'i-lucide-check' : 'i-lucide-copy'" @click="copy('history')">
-            {{ copied === 'history' ? 'Skopiowano' : 'Kopiuj' }}
-          </UButton>
-        </div>
-        <p class="text-sm text-gray-500 mt-2">
-          Pod tym linkiem zobaczysz, co sprawdzał Twój asystent. Zapisz go i nie udostępniaj: otwiera historię bez logowania.
-          Wysyłamy go też na Twój e-mail, ale nie musisz na niego czekać.
+        <p v-if="activityKey" class="text-sm text-gray-500 mt-4">
+          Link do historii, czyli tego, co sprawdzał Twój asystent, wyślemy na podany e-mail. Nie musisz na niego czekać.
         </p>
-        </template>
       </UCard>
 
       <!-- 3. Wybór asystenta -->
@@ -134,7 +123,15 @@
             Otworzymy nowy czat z pytaniem, na którym dobrze widać różnicę między odpowiedzią z pamięci a odpowiedzią opartą na bazie przepisów.
             Jeśli pole czatu pozostanie puste, wklej pytanie samodzielnie.
           </p>
-          <div class="mb-4 rounded-lg bg-gray-50 dark:bg-gray-900 p-4 text-sm">{{ TRY_QUESTION }}</div>
+          <button
+            type="button"
+            class="mb-4 w-full rounded-lg bg-gray-50 dark:bg-gray-900 p-4 text-left text-sm cursor-pointer hover:ring-1 hover:ring-primary"
+            :title="`Otwórz z tym pytaniem w ${ASSISTANTS[assistant].label}`"
+            @click="tryIt"
+          >
+            {{ TRY_QUESTION }}
+            <UIcon name="i-lucide-external-link" class="ml-1 align-middle text-primary" />
+          </button>
           <div class="flex flex-wrap gap-3 mb-6">
             <UButton icon="i-lucide-external-link" @click="tryIt">Wypróbuj w {{ ASSISTANTS[assistant].label }}</UButton>
             <UButton variant="outline" :icon="copied === 'question' ? 'i-lucide-check' : 'i-lucide-copy'" @click="copy('question')">
@@ -215,13 +212,13 @@ const toast = useToast()
 const { mcpUrl } = useRuntimeConfig().public
 
 // The key and the history code live only in this page's memory: not in the URL, not in localStorage.
+// The code is not shown (LB e-mails the link): it detects the first use and then opens the history.
 const email = ref('')
 const key = ref<string | null>(null)
 const activityKey = ref<string | null>(null)
 const requesting = ref(false)
 const requestError = ref<string | null>(null)
 const url = computed(() => (key.value ? connectorUrl(mcpUrl, key.value) : ''))
-const historyUrl = computed(() => (activityKey.value ? new URL(`/asystent/${activityKey.value}`, window.location.origin).toString() : ''))
 
 const copied = ref<string | null>(null)
 const urlCopied = ref(false)
@@ -284,7 +281,6 @@ function resetSetup() {
 
 const copyTexts = {
   url: () => url.value,
-  history: () => historyUrl.value,
   name: () => CONNECTOR_NAME,
   instruction: () => INSTRUCTION,
   question: () => TRY_QUESTION,
