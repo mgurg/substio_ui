@@ -252,5 +252,4 @@ export function maskActivityKey(url: string): string {
     return url
         .replace(/\/(asystent|agent-activity)\/(?!start(?:[/?#]|$))[^/?#]+/g, "/$1/[klucz]")
         .replace(/\/manage\/([^/?#]+)\/[^/?#]+/g, "/manage/$1/[token]")
-        .replace(/(\/manage-[^/?#]+\?token=)[^&#]+/g, "$1[token]")
 }
