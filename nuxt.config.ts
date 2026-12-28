@@ -18,7 +18,12 @@ export default defineNuxtConfig({
             title: 'Substytucje procesowe – publikuj i przeglądaj ogłoszenia',
             meta: [
                 { name: 'description', content: 'Publikuj ogłoszenia o substytucjach procesowych i znajdź zastępstwo w minutę – szybko i wygodnie.' },
-            ]
+            ],
+            // The SVG adapts to a dark browser theme; the ICO is for browsers without SVG icons.
+            link: [
+                { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+                { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+            ],
         }
     },
 
