@@ -362,8 +362,8 @@ const populateFormWithOfferData = async (offerData) => {
     formData.value.facility = facilityOption
     facilitySearch.value = offerData.place.name
     facilities.value = [facilityOption]
-  } else if (offerData.place_name) {
-    // --- Court branch from place_name ---
+  } else if (offerData.place_name && !offerData.city && !offerData.city_name) {
+    // --- Court branch from place_name (an offer with a city is outside a court) ---
     formData.value.placeCategory = 'court'
     const placeName = offerData.place_name.toLowerCase()
     if (placeName.includes('rejonowy')) formData.value.placeType = 'SR'
