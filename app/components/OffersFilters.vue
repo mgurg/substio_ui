@@ -45,13 +45,13 @@
                 label="Miasto:"
                 name="savedCity"
             >
-              <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+              <div class="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
                 <div class="flex items-center">
-                  <UIcon name="i-lucide-map-pin" class="mr-2 h-5 w-5 text-green-600"/>
-                  <span class="font-medium text-green-800">{{ savedCityData.name }} ({{ modelValue.distance }} km)</span>
+                  <UIcon name="i-lucide-map-pin" class="mr-2 h-5 w-5 text-green-600 dark:text-green-400"/>
+                  <span class="font-medium text-green-800 dark:text-green-100">{{ savedCityData.name }} ({{ modelValue.distance }} km)</span>
                 </div>
                 <UButton
-                    color="red"
+                    color="error"
                     variant="outline"
                     size="md"
                     icon="i-lucide-trash-2"
@@ -76,7 +76,7 @@
                     :step="10"
                     class="w-full"
                 />
-                <div class="flex justify-between text-sm text-gray-600">
+                <div class="flex justify-between text-sm text-muted">
                   <span>10 km</span>
                   <span class="font-medium">{{ modelValue.distance }} km</span>
                   <span>50 km</span>

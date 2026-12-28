@@ -1,10 +1,15 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const mapboxWorkerUrl = process.env.MAPBOX_WORKER_URL
     || '/_mapbox/mapbox-gl-csp-worker.js'
 
 const mapboxDistDir = fileURLToPath(new URL('./node_modules/mapbox-gl/dist', import.meta.url))
+
+const blogPosts = readdirSync(new URL('./content/blog', import.meta.url))
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => `/blog/${file.slice(0, -'.md'.length)}`)
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
@@ -15,10 +20,16 @@ export default defineNuxtConfig({
 
     app: {
         head: {
+            htmlAttrs: { lang: 'pl' },
             title: 'Substytucje procesowe – publikuj i przeglądaj ogłoszenia',
             meta: [
                 { name: 'description', content: 'Publikuj ogłoszenia o substytucjach procesowych i znajdź zastępstwo w minutę – szybko i wygodnie.' },
-            ]
+            ],
+            // The SVG adapts to a dark browser theme; the ICO is for browsers without SVG icons.
+            link: [
+                { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+                { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+            ],
         }
     },
 
@@ -67,6 +78,8 @@ export default defineNuxtConfig({
         lbApiUrl: 'https://ai.subaro.pl',
         // Shared with LB (LB_PROXY_SECRET, NUXT_LB_PROXY_SECRET here): with it LB limits key requests per visitor
         lbProxySecret: '',
+        // Admin key of the offers API (APP_ADMIN_KEY in substio_app), used by /api/admin: NUXT_ADMIN_API_KEY
+        adminApiKey: '',
 
         // Public keys that are exposed to the client
         public: {
@@ -109,6 +122,14 @@ export default defineNuxtConfig({
 
     site: {
         url: process.env.NUXT_PUBLIC_DOMAIN || 'https://example.com',
+        name: 'Subaro',
+    },
+    hooks: {
+        // /dev is a workbench: not in the built application.
+        'pages:extend'(pages) {
+            if (process.env.NODE_ENV === 'development') return
+            pages.splice(0, pages.length, ...pages.filter((page) => !page.path.startsWith('/dev')))
+        },
     },
     // Regulamin and Polityka prywatności are PDFs outside the repository (app/constants/legal.ts); old links keep working.
     routeRules: {
@@ -118,7 +139,8 @@ export default defineNuxtConfig({
     sitemap: {
         experimentalCompression: true,
         // /asystent (the description) is listed; the wizard and the activity pages (/asystent/<key>) are not.
-        exclude: ['/dev/**', '/raw/**', '/asystent/start'],
+        exclude: ['/dev/**', '/raw/**', '/manage/**', '/asystent/start'],
+        urls: blogPosts, // the pages come from one route, /blog/[...slug], so the module does not see them
     },
     nitro: {
         publicAssets: [

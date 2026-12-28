@@ -14,7 +14,7 @@
             @click="$emit('update:modelValue', status.value)"
         />
       </div>
-      <div class="text-sm text-gray-500 mt-1">
+      <div class="text-sm text-muted mt-1">
         Wybrany status: <span class="font-medium">{{ statusLabel }}</span>
       </div>
     </UFormField>
@@ -36,7 +36,7 @@ const statusOptions = [
   {value: 'draft', label: 'Draft', icon: 'i-lucide-file-text', color: 'neutral'},
   {value: 'spam', label: 'Spam', icon: 'i-lucide-shield-x', color: 'warning'},
   {value: 'postponed', label: 'Postponed', icon: 'i-lucide-clock', color: 'neutral'},
-  {value: 'accepted', label: 'Accepted', icon: 'i-lucide-check-circle', color: 'green'},
+  {value: 'accepted', label: 'Accepted', icon: 'i-lucide-check-circle', color: 'success'},
   {value: 'rejected', label: 'Rejected', icon: 'i-lucide-x-circle', color: 'error'},
   {value: 'active', label: 'Active', icon: 'i-lucide-play-circle', color: 'primary'}
 ]

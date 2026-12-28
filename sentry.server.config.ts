@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/nuxt";
-import { isClientError } from "./app/utils/sentryFilter";
-import { maskActivityKey } from "./app/utils/agentActivity";
+import { IGNORED_SPANS, isClientError } from "./app/utils/sentryFilter";
+import { maskSecrets } from "./app/utils/sentryPrivacy";
 
 // Report only where SENTRY_ENVIRONMENT is set (Coolify). A local production build
 // (node .output/server/index.mjs) also runs with NODE_ENV=production and must stay silent.
@@ -13,17 +13,16 @@ if (environment) {
         environment,
 
         // 404s and other 4xx are expected (unknown pages, protected /raw), not failures.
-        beforeSend: (event, hint) => (isClientError(hint.originalException) ? null : maskEvent(event)),
-        // The user key in /asystent/<key> and /api/agent-activity/<key> is a credential: mask it.
-        beforeSendTransaction: (event) => maskEvent(event),
-        beforeBreadcrumb: (breadcrumb) => {
-            if (typeof breadcrumb.data?.url === "string") breadcrumb.data.url = maskActivityKey(breadcrumb.data.url);
-            return breadcrumb;
-        },
+        beforeSend: (event, hint) => (isClientError(hint.originalException) ? null : maskSecrets(event)),
+        // The addresses of /asystent/<key>, /api/agent-activity/<key> and /manage/<uuid>/<token> are credentials.
+        // Sentry 11 streams spans: beforeSendTransaction is ignored.
+        beforeSendSpan: (span) => maskSecrets(span),
+        beforeBreadcrumb: (breadcrumb) => maskSecrets(breadcrumb),
 
         // We recommend adjusting this value in production, or using tracesSampler
         // for finer control
         tracesSampleRate: 1.0,
+        ignoreSpans: IGNORED_SPANS,
 
         // Enable logs to be sent to Sentry
         enableLogs: true,
@@ -44,10 +43,4 @@ if (environment) {
             return integrations;
         },
     });
-}
-
-function maskEvent<T extends { request?: { url?: string }; transaction?: string }>(event: T): T {
-    if (event.request?.url) event.request.url = maskActivityKey(event.request.url);
-    if (event.transaction) event.transaction = maskActivityKey(event.transaction);
-    return event;
 }

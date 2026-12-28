@@ -32,7 +32,7 @@ describe('hasNewActivity', () => {
         expect(hasNewActivity(page('2026-12-11T10:00:00.000+00:00'), null)).toBe(true)
     })
 
-    it('ignores the activity of a returning user from before "Wypróbuj"', () => {
+    it('ignores the activity from before "Wypróbuj"', () => {
         const old = page('2026-12-01T10:00:00.000+00:00')
         const baseline = newestEventAt(old)
         expect(hasNewActivity(old, baseline)).toBe(false)

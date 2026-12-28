@@ -49,7 +49,7 @@
               :loading="isCancelling"
               @click="handleCancel"
             >
-              Anuluj ofertę
+              Wycofaj ofertę
             </UButton>
             <UButton
               to="/substytucje-procesowe"
@@ -77,70 +77,65 @@
 
     <div v-else class="text-center py-20">
       <UIcon name="i-lucide-alert-circle" class="text-gray-400 text-5xl mb-4" />
-      <h2 class="text-xl font-semibold">Nie znaleziono oferty</h2>
-      <p class="text-gray-500 mt-2">Link może być nieprawidłowy lub oferta została już usunięta.</p>
+      <h2 class="text-xl font-semibold">{{ loadFailed ? 'Nie udało się pobrać oferty' : 'Nie znaleziono oferty' }}</h2>
+      <p class="text-gray-500 mt-2">{{ loadFailed ? 'Spróbuj ponownie za chwilę.' : 'Link może być nieprawidłowy lub oferta została już usunięta.' }}</p>
       <UButton to="/substytucje-procesowe" class="mt-6">Wróć do strony głównej</UButton>
     </div>
   </UContainer>
 </template>
 
 <script setup lang="ts">
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { onMounted, ref, computed } from "vue"
-import { offerGetOfferById } from "~/client"
+import { offerCancelManagedOffer, offerGetManagedOffer, type OfferIndexResponse } from "~/client"
 
 const route = useRoute()
 const toast = useToast()
-const { uuid, token } = route.params
+// The token from the e-mail proves that the offer is the visitor's; the backend checks it.
+const access = {
+  path: { offer_uuid: route.params.uuid as string },
+  headers: { 'x-offer-token': route.params.token as string },
+}
 
-const offer = ref<any>(null)
+const offer = ref<OfferIndexResponse | null>(null)
 const isLoading = ref(true)
+const loadFailed = ref(false)
 const isCancelling = ref(false)
-
-// Placeholder for extended API
-// Assuming we will have:
-// offerGetManagedOffer({ path: { offer_uuid: uuid }, query: { token } })
-// offerCancelManagedOffer({ path: { offer_uuid: uuid }, query: { token } })
 
 const fetchOffer = async () => {
   isLoading.value = true
+  loadFailed.value = false
   try {
-    // For now, using standard get to show details, 
-    // but in reality we need the one with token validation
-    // @ts-ignore
-    const { data } = await offerGetOfferById({
-      path: { offer_uuid: uuid as string }
-    })
-    offer.value = data
-  } catch (error) {
-    console.error('Error fetching offer:', error)
+    const { data, status } = await offerGetManagedOffer(access)
+    offer.value = data ?? null
+    loadFailed.value = !data && ![404, 422].includes(status ?? 0)
   } finally {
     isLoading.value = false
   }
 }
 
 const handleCancel = async () => {
-  if (!confirm('Czy na pewno chcesz anulować tę ofertę?')) return
+  if (!confirm('Czy na pewno chcesz wycofać tę ofertę?')) return
 
   isCancelling.value = true
   try {
-    // Proposing: await offerCancelManagedOffer({ path: { offer_uuid: uuid }, query: { token } })
-    toast.add({
-      title: 'Sukces',
-      description: 'Oferta została anulowana',
-      color: 'success'
-    })
-    // In a real scenario, after cancellation we might want to redirect or re-fetch
-    await fetchOffer()
-  } catch (error) {
+    await offerCancelManagedOffer({ ...access, throwOnError: true })
+  } catch {
     toast.add({
       title: 'Błąd',
-      description: 'Nie udało się anulować oferty',
+      description: 'Nie udało się wycofać oferty. Spróbuj ponownie albo napisz na info@subaro.pl.',
       color: 'error'
     })
+    return
   } finally {
     isCancelling.value = false
   }
+  toast.add({
+    title: 'Sukces',
+    description: 'Oferta została wycofana',
+    color: 'success'
+  })
+  await fetchOffer()
 }
 
 const statusLabel = computed(() => {
@@ -150,7 +145,7 @@ const statusLabel = computed(() => {
     case 'new': return 'Oczekuje na zatwierdzenie'
     case 'accepted': return 'Zaakceptowana'
     case 'active': return 'Aktywna'
-    case 'rejected': return 'Odrzucona'
+    case 'rejected': return 'Wycofana lub odrzucona'
     case 'spam': return 'Spam'
     default: return status
   }
@@ -176,7 +171,7 @@ const statusDescription = computed(() => {
     case 'new': return 'Twoja oferta została zapisana i oczekuje na weryfikację przez administratora. Zostanie opublikowana niezwłocznie po zatwierdzeniu.'
     case 'accepted':
     case 'active': return 'Twoja oferta jest obecnie widoczna dla innych użytkowników.'
-    case 'rejected': return 'Twoja oferta została odrzucona przez administratora.'
+    case 'rejected': return 'Twoja oferta nie jest już widoczna: została wycofana przez Ciebie albo odrzucona przez administratora.'
     case 'spam': return 'Twoja oferta została oznaczona jako spam.'
     default: return 'Status Twojej oferty.'
   }
@@ -192,5 +187,13 @@ onMounted(() => {
 
 definePageMeta({
   title: 'Zarządzanie ofertą'
+})
+
+// The address carries the token: keep it out of search engines and of other sites' logs.
+useHead({
+  meta: [
+    { name: 'robots', content: 'noindex, nofollow' },
+    { name: 'referrer', content: 'no-referrer' },
+  ],
 })
 </script>

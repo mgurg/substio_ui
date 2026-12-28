@@ -3,16 +3,14 @@ import { formatDate } from '~/utils/formatDate'
 
 const { data: posts } = await useAsyncData('blog-list', async () => {
   try {
-    const result = await queryCollection('blog').all()
-    console.log('Blog posts from collection:', result)
-    return result
+    return await queryCollection('blog').order('date', 'DESC').all()
   } catch (e) {
     console.error('Error fetching blog posts:', e)
     return []
   }
 })
 
-useSeoMeta({
+usePageSeo({
   title: 'Blog - Substytucje procesowe',
   description: 'Aktualności, poradniki i przemyślenia na temat zastępstw procesowych.',
 })

@@ -90,7 +90,8 @@
     </UAlert>
 
     <UPageSection title="Najczęstsze pytania">
-      <UAccordion :items="assistantFaq" class="max-w-3xl mx-auto w-full" />
+      <!-- unmount-on-hide: the answers must be in the HTML, also for search engines and AI assistants -->
+      <UAccordion :items="assistantFaq" :unmount-on-hide="false" class="max-w-3xl mx-auto w-full" />
     </UPageSection>
 
     <UPageCTA
@@ -108,12 +109,14 @@ import {
   activityIllustration, assistantAudience, assistantFaq, assistantFeatures, assistantPrivacy, assistantStats, assistantSteps,
 } from '~/constants/assistantLanding'
 import { PRIVACY_URL } from '~/constants/legal'
+import { assistantSchema } from '~/utils/seo'
 
-useSeoMeta({
+const DESCRIPTION = 'Bezpłatny konektor MCP: Twój asystent AI sprawdza przepisy Dziennika Ustaw i orzecznictwo w aktualnej bazie, zamiast odpowiadać z pamięci.'
+
+usePageSeo({
   title: 'subaro MCP — baza polskiego prawa dla Claude i ChatGPT',
-  description: 'Bezpłatny konektor MCP: Twój asystent AI sprawdza przepisy Dziennika Ustaw i orzecznictwo w aktualnej bazie, zamiast odpowiadać z pamięci.',
-  ogTitle: 'subaro MCP — baza polskiego prawa dla Twojego asystenta AI',
-  ogDescription: 'Claude i ChatGPT sprawdzą przepisy i orzecznictwo, zanim je zacytują. Bezpłatnie, w kilka minut.',
+  description: DESCRIPTION,
+  schema: assistantSchema(useSiteUrl(), DESCRIPTION),
 })
 
 const startLinks = [
@@ -132,6 +135,6 @@ const privacyLinks = [
 const activityFeatures = [
   { title: 'Liczba sprawdzonych cytatów i wychwyconych błędów', icon: 'i-lucide-list-checks' },
   { title: 'Każde zapytanie z godziną i wynikiem', icon: 'i-lucide-clock' },
-  { title: 'Tylko Twoje wywołania — strona działa na Twoim kluczu', icon: 'i-lucide-key-round' },
+  { title: 'Tylko Twoje wywołania — strona otwiera się z osobnego linku, nie z klucza', icon: 'i-lucide-key-round' },
 ]
 </script>

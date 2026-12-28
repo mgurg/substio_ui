@@ -1,2 +1,5 @@
-User-Agent: *
-Disallow:
+# Search engines and AI assistants are welcome. Private pages carry their own "noindex", so they are not listed here.
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://subaro.pl/sitemap_index.xml

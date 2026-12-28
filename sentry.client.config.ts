@@ -1,7 +1,8 @@
 import * as Sentry from "@sentry/nuxt";
-import { maskActivityKey } from "./app/utils/agentActivity";
+import { isPublicSite } from "./app/utils/sentryFilter";
+import { isPrivatePage, maskSecrets } from "./app/utils/sentryPrivacy";
 
-if (process.env.NODE_ENV === "production") {
+if (process.env.NODE_ENV === "production" && isPublicSite(window.location.hostname)) {
     Sentry.init({
         // If set up, you can use your runtime config here
         // dsn: useRuntimeConfig().public.sentry.dsn,
@@ -20,7 +21,9 @@ if (process.env.NODE_ENV === "production") {
         replaysOnErrorSampleRate: 1.0,
 
         // If you don't want to use Session Replay, just remove the line below:
-        integrations: [Sentry.replayIntegration(
+        // A replay records every address, so none starts on a page whose address is a credential;
+        // app/plugins/replay-privacy.client.ts ends one before such a page.
+        integrations: isPrivatePage(window.location.pathname) ? [] : [Sentry.replayIntegration(
             {
                 maskAllText: false,
                 blockAllMedia: false
@@ -30,26 +33,13 @@ if (process.env.NODE_ENV === "production") {
         // Enable logs to be sent to Sentry
         enableLogs: true,
 
-        // The user key in /asystent/<key> is a credential: mask it in every URL sent.
-        beforeSend: (event) => maskEvent(event),
-        beforeSendTransaction: (event) => maskEvent(event),
-        beforeBreadcrumb: (breadcrumb) => maskBreadcrumb(breadcrumb),
+        // The addresses of /asystent/<key> and /manage/<uuid>/<token> are credentials: mask them everywhere.
+        beforeSend: (event) => maskSecrets(event),
+        // Sentry 11 streams spans: beforeSendTransaction is ignored.
+        beforeSendSpan: (span) => maskSecrets(span),
+        beforeBreadcrumb: (breadcrumb) => maskSecrets(breadcrumb),
 
         // Setting this option to true will print useful information to the console while you're setting up Sentry.
         debug: false,
     });
-}
-
-function maskEvent<T extends { request?: { url?: string }; transaction?: string }>(event: T): T {
-    if (event.request?.url) event.request.url = maskActivityKey(event.request.url);
-    if (event.transaction) event.transaction = maskActivityKey(event.transaction);
-    return event;
-}
-
-function maskBreadcrumb(breadcrumb: Sentry.Breadcrumb): Sentry.Breadcrumb {
-    for (const field of ["from", "to", "url"]) {
-        const value = breadcrumb.data?.[field];
-        if (typeof value === "string") breadcrumb.data![field] = maskActivityKey(value);
-    }
-    return breadcrumb;
 }

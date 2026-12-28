@@ -43,7 +43,7 @@ const items = [
       {
         key: 'jak-dziala-0',
         label: 'Czy ogłoszenia są moderowane?',
-        content: 'Tak, każde ogłoszenie przechodzi podstawową moderację, by zapewnić jakość i zgodność z regulaminem.'
+        content: 'Ogłoszenia pojawiają się od razu. Niezgodne z regulaminem usuwamy.'
       },
       {
         key: 'jak-dziala-1',
@@ -92,6 +92,7 @@ const ui = {
     <UTabs
         :items="items"
         orientation="horizontal"
+        :unmount-on-hide="false"
         :ui="ui"
     >
       <template #content="{ item }">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isClientError } from '../../app/utils/sentryFilter'
+import { isClientError, isPublicSite } from '../../app/utils/sentryFilter'
 
 describe('isClientError', () => {
     it('treats 4xx errors as client errors', () => {
@@ -12,5 +12,14 @@ describe('isClientError', () => {
         expect(isClientError(new Error('boom'))).toBe(false)
         expect(isClientError(null)).toBe(false)
         expect(isClientError('oops')).toBe(false)
+    })
+})
+
+describe('isPublicSite', () => {
+    it.each([
+        ['subaro.pl', true], ['www.subaro.pl', true],
+        ['127.0.0.1', false], ['localhost', false], ['notsubaro.pl', false], ['subaro.pl.example.com', false]
+    ])('%s: %s', (hostname, expected) => {
+        expect(isPublicSite(hostname)).toBe(expected)
     })
 })

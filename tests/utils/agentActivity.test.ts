@@ -84,14 +84,18 @@ it("groups events by day, newest first", () => {
 
 describe("maskActivityKey", () => {
   const key = `lb1_${"a".repeat(64)}_${"b".repeat(32)}`
+  const code = `lbv1_${"c".repeat(64)}`
   it.each([
     [`https://subaro.pl/asystent/${key}`, "https://subaro.pl/asystent/[klucz]"],
     [`/asystent/${key}?x=1`, "/asystent/[klucz]?x=1"],
     [`/api/agent-activity/${key}?before=2026`, "/api/agent-activity/[klucz]?before=2026"],
+    [`https://subaro.pl/asystent/${code}`, "https://subaro.pl/asystent/[klucz]"],
+    [`/api/agent-activity/${code}?limit=1`, "/api/agent-activity/[klucz]?limit=1"],
     ["/substytucje-procesowe", "/substytucje-procesowe"],
     ["/asystent/start", "/asystent/start"],
     ["/asystent", "/asystent"],
     ["/asystent/starting-not-a-page", "/asystent/[klucz]"],
+    [`https://subaro.pl/manage/0840b008/${"d".repeat(64)}`, "https://subaro.pl/manage/0840b008/[token]"],
   ])("%s", (url, expected) => expect(maskActivityKey(url)).toBe(expected))
 })
 

@@ -42,7 +42,7 @@
     >
       <template #header>
         <div class="flex items-start justify-between gap-3">
-          <h3 class="text-xl font-semibold text-gray-900">
+          <h3 class="text-xl font-semibold text-highlighted">
             {{ selectedOffer.title }}
           </h3>
           <UButton
@@ -57,24 +57,24 @@
 
       <div class="space-y-4">
         <div class="flex items-start gap-2">
-          <UIcon name="i-lucide-map-pin" class="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0"/>
+          <UIcon name="i-lucide-map-pin" class="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0"/>
           <div>
-            <p class="text-sm font-medium text-gray-700">Lokalizacja</p>
-            <p class="text-sm text-gray-900">{{ selectedOffer.placeName }}</p>
+            <p class="text-sm font-medium text-default">Lokalizacja</p>
+            <p class="text-sm text-highlighted">{{ selectedOffer.placeName }}</p>
           </div>
         </div>
 
         <div class="flex items-start gap-2">
-          <UIcon name="i-lucide-calendar" class="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0"/>
+          <UIcon name="i-lucide-calendar" class="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0"/>
           <div>
-            <p class="text-sm font-medium text-gray-700">Data</p>
-            <p class="text-sm text-gray-900">{{ selectedOffer.date }}</p>
+            <p class="text-sm font-medium text-default">Data</p>
+            <p class="text-sm text-highlighted">{{ selectedOffer.date }}</p>
           </div>
         </div>
 
-        <div class="pt-2 border-t border-gray-200">
-          <p class="text-sm font-medium text-gray-700 mb-1">Opis</p>
-          <p class="text-sm text-gray-600">{{ selectedOffer.description }}</p>
+        <div class="pt-2 border-t border-default">
+          <p class="text-sm font-medium text-default mb-1">Opis</p>
+          <p class="text-sm text-muted">{{ selectedOffer.description }}</p>
         </div>
       </div>
 

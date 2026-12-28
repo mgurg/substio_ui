@@ -27,13 +27,13 @@
           :disabled="requesting"
         />
         <UButton type="submit" :loading="requesting" icon="i-lucide-key-round">
-          {{ key ? 'Wygeneruj ponownie' : 'Wygeneruj adres' }}
+          {{ key ? 'Wygeneruj nowy adres' : 'Wygeneruj adres' }}
         </UButton>
       </form>
       <p class="text-xs text-gray-500 mt-3">
-        Z adresu e-mail wyliczamy Twój klucz (ten sam e-mail daje zawsze ten sam klucz). Zapisujemy go,
-        żeby móc się z Tobą skontaktować w sprawie usługi (zmiany, awarie, pytania o jakość odpowiedzi);
-        nie wysyłamy reklam i nie przekazujemy go dalej. Szczegóły:
+        Na ten e-mail wyślemy link do historii pracy asystenta. Zapisujemy go też, żeby móc się z Tobą
+        skontaktować w sprawie usługi (zmiany, awarie, pytania o jakość odpowiedzi); nie wysyłamy reklam.
+        Za każdym razem powstaje nowy klucz z pustą historią, a poprzednie działają dalej. Szczegóły:
         <ULink :to="PRIVACY_URL" target="_blank" class="underline">Polityka prywatności</ULink>,
         <ULink :to="TERMS_URL" target="_blank" class="underline">Regulamin</ULink>.
       </p>
@@ -59,22 +59,10 @@
           variant="subtle"
           icon="i-lucide-shield-alert"
           title="Adres zawiera Twój klucz"
-          description="Nie udostępniaj go innym: kto go zna, może korzystać z usługi w Twoim imieniu i widzi historię pracy Twojego asystenta."
+          description="Nie udostępniaj go innym: kto go zna, może korzystać z usługi w Twoim imieniu. Zapisz go: nie pokażemy go ponownie."
         />
-        <UAlert
-          v-if="returning"
-          class="mt-4"
-          color="info"
-          variant="subtle"
-          icon="i-lucide-history"
-          title="Ten adres był już używany"
-          description="Twój asystent korzystał już z bazy prawa. Jeśli konektor jest podłączony, możesz od razu zobaczyć jego pracę."
-          :actions="[{ label: 'Zobacz, co robi asystent', icon: 'i-lucide-arrow-right', onClick: openActivity }]"
-        />
-        <p v-else class="text-sm text-gray-500 mt-4">
-          Pracę asystenta zobaczysz później na swojej
-          <UButton variant="link" class="p-0" @click="openActivity">stronie aktywności</UButton>
-          — zapisz ją w zakładkach.
+        <p v-if="activityKey" class="text-sm text-gray-500 mt-4">
+          Link do historii, czyli tego, co sprawdzał Twój asystent, wyślemy na podany e-mail. Nie musisz na niego czekać.
         </p>
       </UCard>
 
@@ -135,7 +123,15 @@
             Otworzymy nowy czat z pytaniem, na którym dobrze widać różnicę między odpowiedzią z pamięci a odpowiedzią opartą na bazie przepisów.
             Jeśli pole czatu pozostanie puste, wklej pytanie samodzielnie.
           </p>
-          <div class="mb-4 rounded-lg bg-gray-50 dark:bg-gray-900 p-4 text-sm">{{ TRY_QUESTION }}</div>
+          <button
+            type="button"
+            class="mb-4 w-full rounded-lg bg-gray-50 dark:bg-gray-900 p-4 text-left text-sm cursor-pointer hover:ring-1 hover:ring-primary"
+            :title="`Otwórz z tym pytaniem w ${ASSISTANTS[assistant].label}`"
+            @click="tryIt"
+          >
+            {{ TRY_QUESTION }}
+            <UIcon name="i-lucide-external-link" class="ml-1 align-middle text-primary" />
+          </button>
           <div class="flex flex-wrap gap-3 mb-6">
             <UButton icon="i-lucide-external-link" @click="tryIt">Wypróbuj w {{ ASSISTANTS[assistant].label }}</UButton>
             <UButton variant="outline" :icon="copied === 'question' ? 'i-lucide-check' : 'i-lucide-copy'" @click="copy('question')">
@@ -215,12 +211,13 @@ const REDIRECT_SECONDS = 5
 const toast = useToast()
 const { mcpUrl } = useRuntimeConfig().public
 
-// The key lives only in this page's memory: not in the URL, not in localStorage.
+// The key and the history code live only in this page's memory: not in the URL, not in localStorage.
+// The code is not shown (LB e-mails the link): it detects the first use and then opens the history.
 const email = ref('')
 const key = ref<string | null>(null)
+const activityKey = ref<string | null>(null)
 const requesting = ref(false)
 const requestError = ref<string | null>(null)
-const returning = ref(false)
 const url = computed(() => (key.value ? connectorUrl(mcpUrl, key.value) : ''))
 
 const copied = ref<string | null>(null)
@@ -247,22 +244,18 @@ let session = 0
 let polling = false
 
 async function fetchActivity(): Promise<ActivityPage> {
-  return await $fetch<ActivityPage>(`/api/agent-activity/${encodeURIComponent(key.value!)}`, { query: { limit: 1 } })
+  return await $fetch<ActivityPage>(`/api/agent-activity/${encodeURIComponent(activityKey.value!)}`, { query: { limit: 1 } })
 }
 
 async function generate() {
   requesting.value = true
   requestError.value = null
-  resetSetup()
   try {
-    const response = await $fetch<{ key: string }>('/api/user-key', { method: 'POST', body: { email: email.value } })
+    const response = await $fetch<{ key: string; activityKey: string | null }>('/api/user-key', { method: 'POST', body: { email: email.value } })
+    // Only now: a key is shown once, so a failed request must not take the previous one away.
+    resetSetup()
     key.value = response.key
-    try {
-      // A returning user (the same e-mail gives the same key) already has activity.
-      returning.value = newestEventAt(await fetchActivity()) !== null
-    } catch {
-      returning.value = false // no activity yet is the normal state of a new key
-    }
+    activityKey.value = response.activityKey
   } catch (error: unknown) {
     const status = (error as { statusCode?: number }).statusCode
     requestError.value = status === 400
@@ -278,7 +271,7 @@ async function generate() {
 function resetSetup() {
   stopWatching()
   key.value = null
-  returning.value = false
+  activityKey.value = null
   copied.value = null
   urlCopied.value = false
   assistant.value = null
@@ -318,6 +311,7 @@ async function choose(id: Assistant) {
 
 async function tryIt() {
   window.open(tryUrl(assistant.value!), '_blank', 'noopener')
+  if (!activityKey.value) return // LB keeps no history: there is nothing to watch
   const started = startWatching()
   let baseline: string | null | undefined
   try {
@@ -402,8 +396,8 @@ function stopWatching() {
 }
 
 function openActivity() {
-  // navigateTo, not a link: the key must not sit in an href (session replays record attributes).
-  if (key.value) navigateTo(`/asystent/${key.value}`)
+  // navigateTo, not a link: the code must not sit in an href (session replays record attributes).
+  if (activityKey.value) navigateTo(`/asystent/${activityKey.value}`)
 }
 
 onMounted(() => document.addEventListener('visibilitychange', onVisibilityChange))

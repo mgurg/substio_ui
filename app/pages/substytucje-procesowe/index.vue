@@ -31,17 +31,15 @@
         :ui="{ base: 'bg-default' }"
     />
 
-    <StructuredDataList :offers="offers"/>
-
     <!-- No Results -->
     <div v-if="!isLoadingOffers && hasLoaded && offers.length === 0" class="text-center py-8">
       <UIcon name="i-lucide-search-x" class="h-12 w-12 mx-auto mb-4 text-gray-400"/>
-      <p class="text-gray-600">Nie znaleziono ofert spełniających kryteria wyszukiwania.</p>
+      <p class="text-muted">Nie znaleziono ofert spełniających kryteria wyszukiwania.</p>
     </div>
 
     <div
         v-else-if="!isLoadingOffers && hasLoaded && offers.length >= count && count > 0"
-        class="text-center text-sm text-gray-500 mt-6 mb-10 pb-10"
+        class="text-center text-sm text-muted mt-6 mb-10 pb-10"
     >
       To wszystko — więcej ofert nie ma.
     </div>
@@ -54,7 +52,6 @@
 import {useI18n} from '#imports'
 import {offerListOffers} from "@/client"
 import {computed, onMounted, ref, watch} from "vue"
-import StructuredDataList from "~/components/StructuredDataList.vue";
 import OffersFilters from "~/components/OffersFilters.vue";
 import type {OfferIndexResponse} from "@/client/types.gen.ts"
 import {useIntersectionObserver} from '@vueuse/core'
@@ -71,11 +68,16 @@ const debounce = (func: Function, delay: number) => {
 }
 
 // Reactive data
-const offers = ref<OfferIndexResponse[]>([])
-const count = ref(0)
 const limit = ref(10)
+// The first page comes with the HTML, also for search engines and AI assistants; filters and further pages load in the browser.
+const { data: firstPage } = await useAsyncData('offers-first-page', async () => {
+  const response = await offerListOffers({ query: { offset: 0, limit: limit.value } })
+  return response.data ?? null
+})
+const offers = ref<OfferIndexResponse[]>(firstPage.value?.data ?? [])
+const count = ref(firstPage.value?.count ?? 0)
 const isLoadingOffers = ref(false)
-const hasLoaded = ref(false)
+const hasLoaded = ref(Boolean(firstPage.value))
 const sentinel = ref<HTMLElement | null>(null)
 
 const formData = ref({
@@ -262,7 +264,7 @@ watch(() => savedCityData.value, () => {
 // Lifecycle
 onMounted(() => {
   loadSavedCity()
-  fetchOffers()
+  if (!hasLoaded.value) fetchOffers()
   startObserver()
 })
 
@@ -270,7 +272,7 @@ definePageMeta({
   title: 'Oferty substytucji'
 })
 
-useSeoMeta({
+usePageSeo({
   title: 'Znajdź substytucję procesową – przeglądaj aktualne oferty',
   description: 'Przeglądaj aktualne ogłoszenia o substytucjach procesowych. Wyszukuj wg lokalizacji, specjalizacji i terminów – znajdź odpowiednie zastępstwo w kilka chwil.',
 })

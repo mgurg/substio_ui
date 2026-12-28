@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { formatDate } from '~/utils/formatDate'
+import { articleSchema } from '~/utils/seo'
 
 const route = useRoute()
 const { data: post } = await useAsyncData(`blog-post-${route.path}`, () => {
@@ -10,11 +11,11 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found' })
 }
 
-useSeoMeta({
+usePageSeo({
   title: post.value.title,
-  ogTitle: post.value.title,
   description: post.value.description,
-  ogDescription: post.value.description,
+  type: 'article',
+  schema: articleSchema(useSiteUrl(), post.value),
 })
 </script>
 

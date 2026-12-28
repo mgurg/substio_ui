@@ -1,26 +1,19 @@
 <template>
   <UContainer>
-    <div :class="['grid grid-cols-1 gap-6', offer?.raw_data ? 'md:grid-cols-2' : '']">
+    <!-- Without the offer the form would be empty, and saving it would overwrite the offer. -->
+    <UAlert v-if="loadError" color="error" variant="subtle" icon="i-lucide-circle-alert" title="Błąd" :description="loadError"/>
+    <div v-else :class="['grid grid-cols-1 gap-6', offer?.raw_data ? 'md:grid-cols-2' : '']">
       <!-- Left: Offer Details -->
       <div>
         <OfferDetailsView
             :offer="offer"
             :status="offerStatus"
             :is-loading="isLoading"
-            :is-generating="isGenerating"
-            @generate="generateData"
         >
           <template #after-content>
             <SimilarOffersList :offers="similarOffers"/>
           </template>
         </OfferDetailsView>
-
-        <GeneratedDataPreview
-            v-if="offer?.raw_data"
-            :is-generating="isGenerating"
-            :generated-data="generatedData"
-            @copy="copyField"
-        />
       </div>
 
       <!-- Right: Form -->
@@ -61,12 +54,6 @@
           >
             <template #extraFields>
               <RawOfferStatusPicker v-model="formData.status" />
-              <UFormField label="Powiadomienie:" name="submitEmail">
-                <UCheckbox
-                    v-model="formData.submitEmail"
-                    label="Wyślij mail"
-                />
-              </UFormField>
             </template>
           </RawOfferFormFields>
         </UForm>
@@ -85,7 +72,6 @@ import {useRoute} from 'vue-router'
 import {computed, onMounted, ref, watch} from 'vue'
 import * as yup from 'yup'
 import SimilarOffersList from "~/components/SimilarOffersList.vue";
-import GeneratedDataPreview from "~/components/GeneratedDataPreview.vue";
 import OfferDetailsView from "~/components/OfferDetailsView.vue";
 import {useFacilitiesLookup} from "@/composables/useFacilitiesLookup"
 import {useCitiesLookup} from "@/composables/useCitiesLookup"
@@ -93,10 +79,11 @@ import {useLegalRoles} from "@/composables/useLegalRoles"
 import RawOfferFormFields from "@/components/RawOfferFormFields.vue"
 import RawOfferStatusPicker from "@/components/RawOfferStatusPicker.vue"
 import {buildUpdatePayload, mapCityOption, mapFacilityOption} from "@/utils/offerForm"
+import {adminApi} from "@/utils/adminApi"
+import {apiErrorText} from "@/utils/apiError"
 import {
   offerGetRawOffer,
   offerGetSimilarOffersByUser,
-  offerParseRawOffer,
   offerUpdateOffer,
   placeGetCity
 } from "@/client/index.ts"
@@ -122,8 +109,7 @@ const validationSchema = computed(() => {
     roles: yup.array().of(yup.string()),
     date: yup.string().nullable(),
     hour: yup.string().nullable(),
-    invoiceRequired: yup.boolean(),
-    submitEmail: yup.boolean()
+    invoiceRequired: yup.boolean()
   }
 
   if (formData.value.placeCategory === 'court') {
@@ -153,12 +139,11 @@ const validationSchema = computed(() => {
 // REACTIVE STATE
 // ====================
 const offer = ref(null)
+const loadError = ref('')
 const isLoading = ref(false)
 const isLoadingSimilar = ref(false)
 const similarOffers = ref([])
 
-const isGenerating = ref(false)
-const generatedData = ref(null)
 const isSubmitting = ref(false)
 
 // Form data with proper initial values
@@ -175,8 +160,7 @@ const formData = ref({
   roles: [],
   date: null,
   hour: null,
-  invoiceRequired: false,
-  submitEmail: false
+  invoiceRequired: false
 })
 
 const {
@@ -240,8 +224,7 @@ const resetForm = () => {
     roles: [],
     date: null,
     hour: null,
-    invoiceRequired: false,
-    submitEmail: false
+    invoiceRequired: false
   }
   facilitySearch.value = ''
   citySearch.value = ''
@@ -254,8 +237,11 @@ const resetForm = () => {
 // ====================
 const fetchOffer = async () => {
   isLoading.value = true
+  loadError.value = ''
   try {
     const response = await offerGetRawOffer({
+      ...adminApi,
+      throwOnError: true,
       path: {offer_uuid: uuid}
     })
 
@@ -265,11 +251,7 @@ const fetchOffer = async () => {
     }
   } catch (error) {
     console.error('Error fetching offer:', error)
-    toast.add({
-      title: 'Błąd',
-      description: 'Nie udało się pobrać danych oferty',
-      color: 'error'
-    })
+    loadError.value = apiErrorText(error, 'Nie udało się pobrać danych oferty')
   } finally {
     isLoading.value = false
   }
@@ -280,6 +262,8 @@ const fetchSimilarOffers = async () => {
   isLoadingSimilar.value = true
   try {
     const response = await offerGetSimilarOffersByUser({
+      ...adminApi,
+      throwOnError: true,
       path: {offer_uuid: uuid}
     })
 
@@ -290,42 +274,6 @@ const fetchSimilarOffers = async () => {
     console.error('Error fetching similar offers:', error)
   } finally {
     isLoadingSimilar.value = false
-  }
-}
-
-const generateData = async () => {
-  isGenerating.value = true
-  try {
-    const response = await offerParseRawOffer({
-      path: {offer_uuid: uuid}
-    })
-
-    if (response.data) {
-      generatedData.value = response.data
-
-      if (response.data.success) {
-        toast.add({
-          title: 'Sukces',
-          description: 'Dane zostały wygenerowane pomyślnie',
-          color: 'success'
-        })
-      } else {
-        toast.add({
-          title: 'Błąd',
-          description: response.data.error || 'Nie udało się wygenerować danych',
-          color: 'error'
-        })
-      }
-    }
-  } catch (error) {
-    console.error('Error generating data:', error)
-    toast.add({
-      title: 'Błąd',
-      description: 'Wystąpił błąd podczas generowania danych',
-      color: 'error'
-    })
-  } finally {
-    isGenerating.value = false
   }
 }
 
@@ -351,6 +299,8 @@ const handleSubmit = async (event) => {
     const updateData = buildUpdatePayload(event.data)
 
     await offerUpdateOffer({
+      throwOnError: true, // the client returns errors by default, and the form would report success
+      ...adminApi,
       path: {offer_uuid: uuid},
       body: updateData
     })
@@ -360,17 +310,17 @@ const handleSubmit = async (event) => {
       description: 'Oferta została zaktualizowana pomyślnie',
       color: 'success'
     })
+    await fetchOffer()
   } catch (error) {
     console.error('Form submission error:', error)
     toast.add({
       title: 'Błąd',
-      description: 'Błąd podczas aktualizacji oferty',
+      description: apiErrorText(error, 'Błąd podczas aktualizacji oferty'),
       color: 'error'
     })
   } finally {
     isSubmitting.value = false
   }
-  await fetchOffer()
 }
 
 const handleFormError = (event) => {
@@ -412,8 +362,8 @@ const populateFormWithOfferData = async (offerData) => {
     formData.value.facility = facilityOption
     facilitySearch.value = offerData.place.name
     facilities.value = [facilityOption]
-  } else if (offerData.place_name) {
-    // --- Court branch from place_name ---
+  } else if (offerData.place_name && !offerData.city && !offerData.city_name) {
+    // --- Court branch from place_name (an offer with a city is outside a court) ---
     formData.value.placeCategory = 'court'
     const placeName = offerData.place_name.toLowerCase()
     if (placeName.includes('rejonowy')) formData.value.placeType = 'SR'
@@ -456,50 +406,6 @@ const populateFormWithOfferData = async (offerData) => {
   if (offerData.legal_roles?.length) {
     formData.value.roles = offerData.legal_roles.map(role => role.uuid)
   }
-}
-
-const copyField = (fieldName, value) => {
-  if (!value) return
-
-  const fieldMappings = {
-    place_type: () => {
-      if (value.toLowerCase().includes('rejonowy')) formData.value.placeType = 'SR'
-      else if (value.toLowerCase().includes('apelacyjny')) formData.value.placeType = 'SA'
-      else if (value.toLowerCase().includes('okręgowy')) formData.value.placeType = 'SO'
-    },
-    place_name: () => {
-      facilitySearch.value = value
-      formData.value.facility = {label: value, value: value}
-    },
-    description: () => formData.value.description = value,
-    date: () => {
-      try {
-        if (value.includes('.')) {
-          const [day, month, year] = value.split('.')
-          formData.value.date = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
-        } else {
-          formData.value.date = value
-        }
-      } catch {
-        formData.value.date = value
-      }
-    },
-    time: () => formData.value.hour = value.replace('.', ':'),
-    email: () => formData.value.email = value,
-    legal_roles: () => {
-      // Split the comma-separated role names
-      const roleNames = value.split(',').map(role => role.trim())
-
-      console.log(roleNames)
-
-      console.log(legalRoles.value)
-      formData.value.roles = legalRoles.value
-          .filter(role => roleNames.includes(role.label.toLowerCase()))
-          .map(role => role.value)
-    }
-  }
-
-  fieldMappings[fieldName]?.()
 }
 
 // ====================

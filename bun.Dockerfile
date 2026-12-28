@@ -1,5 +1,5 @@
 # Stage 1: Build the application using Bun
-FROM oven/bun:1.4.5-slim AS build-stage
+FROM oven/bun:1.5.0-slim AS build-stage
 
 # Set working directory
 WORKDIR /app
@@ -33,7 +33,7 @@ ENV NUXT_UMAMI_HOST=${NUXT_UMAMI_HOST}
 RUN bun run build
 
 # Stage 2: Serve the application using Bun
-FROM oven/bun:1.4.5-slim AS production-stage
+FROM oven/bun:1.5.0-slim AS production-stage
 
 # Install curl for health checks in a single layer
 RUN apt-get update && \
